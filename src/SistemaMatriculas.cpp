@@ -1,0 +1,71 @@
+#include "SistemaMatriculas.h"
+void SistemaMatriculas::altaEstudiante(int id, const string& nombre) {
+    bool insertado = estudiantes.insert({id, Estudiante(id, nombre)}).second;
+    if (!insertado) {
+        cout << "Error: Esta clave ya tiene un estudiante asociado." << endl;
+    } else {
+        cout << "Estudiante dado de alta correctamente." << endl;
+    }
+}
+void SistemaMatriculas::bajaEstudiante(int id) {
+    if(estudiantes.find(id) != estudiantes.end()) {
+        estudiantes.erase(id);
+    } else {
+        cout << "Error: El estudiante no existe." << endl;
+    }
+
+}
+
+/* --- Gestión de asignaturas --- */
+void SistemaMatriculas::crearAsignatura(const string& nombre) {
+    bool insertado = asignaturas.insert({nombre, Asignatura(nombre)}).second;
+    if (!insertado) {
+        cout << "Error: La asignatura ya existe." << endl;
+    }else{
+        cout << "Asignatura creada correctamente." << endl;
+    }
+}
+
+void SistemaMatriculas::eliminarAsignatura(const string& nombre) {
+    if(asignaturas.find(nombre) != asignaturas.end()) {
+        asignaturas.erase(nombre);
+    } else {
+        cout << "Error: La asignatura no existe." << endl;
+    }
+}
+
+void SistemaMatriculas::matricular(int id,const string& asignatura) {
+    if(estudiantes.find(id)==estudiantes.end()){
+        cout <<"El estudiante no exixte"<<endl;
+    }else{
+        if(matriculas.find(asignatura) != matriculas.end()){
+            bool insertado=matriculas[asignatura].insert(id).second;
+            if(insertado){
+                cout<<"Estudiante matriculado correctamente" << endl;
+            }else{
+                cout <<"Error al matricular al estudiante" << endl;
+            }
+        }else{
+            cout <<"La asignatura no existe" << endl;
+        }
+    }
+
+}
+
+void SistemaMatriculas::desmatricular(int id, const string& asignatura) {
+    if(estudiantes.find(id)==estudiantes.end()){
+        cout <<"El estudiante no exixte"<<endl;
+    }else{
+        if(matriculas.find(asignatura) != matriculas.end()){
+            //devuelve los numeros de elementos borrados entonces si es 1 ps es que ha borrado
+            int borrado=matriculas[asignatura].erase(id);
+            if(borrado>0){
+                cout<<"Estudiante desmatriculado correctamente" << endl;
+            }else{
+                cout <<"Error al desmatricular al estudiante" << endl;
+            }
+        }else{
+            cout <<"La asignatura no existe" << endl;
+        }
+    }
+}

@@ -1,0 +1,48 @@
+/**
+ * @file SistemaMatriculas.h
+ * @brief cabecera del TDA SistemaMatriculas
+ */
+
+#ifndef _SISTEMAMATRICULAS_H
+#define _SISTEMAMATRICULAS_H
+
+
+#include "estudiante.h"
+#include <iostream>
+#include <string>
+#include <list>
+#include <map>
+#include <set>
+
+
+
+using namespace std;
+
+class SistemaMatriculas {
+private:
+// ID -> Estudiante
+map<int, Estudiante> estudiantes;
+
+// Asignaturas únicas
+map<string, Asignatura> asignaturas;
+
+// Asignatura -> IDs estudiantes
+map<string, set<int>> matriculas;
+
+public:
+
+/* --- Gestión de estudiantes --- */
+void altaEstudiante(int id, const string& nombre);
+void bajaEstudiante(int id);
+
+/* --- Gestión de asignaturas --- */
+void crearAsignatura(const string& nombre);
+
+void eliminarAsignatura(const string& nombre);
+
+void matricular(int id,const string& asignatura);
+
+void desmatricular(int id, const string& asignatura);
+};
+
+#endif 
