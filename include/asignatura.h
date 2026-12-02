@@ -22,7 +22,7 @@ using namespace std;
          * @brief Constructor de la clase Asignatura.
          * @param nombre El nombre de la asignatura.
          */
-        Asignatura(string &nombre) : nombre(nombre) {}
+        Asignatura(const string &nombre) : nombre(nombre) {}
 
         /**
          * @brief Obtiene el nombre de la asignatura.

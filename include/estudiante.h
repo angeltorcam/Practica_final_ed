@@ -32,7 +32,7 @@ class Estudiante {
          * @param id El ID del estudiante.
          * @param nombre El nombre del estudiante.
          */
-        Estudiante(int id, string &nombre) : id(id), nombre(nombre) {}
+        Estudiante(int id, const string &nombre) : id(id), nombre(nombre) {}
 
         /**
          * @brief Obtiene el ID del estudiante.
