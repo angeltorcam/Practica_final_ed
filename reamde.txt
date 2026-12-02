@@ -1,0 +1,3 @@
+USO DE LLM(Victor)
+    -Por ahora he usado la IA para que me diga los comandos basicos de doxygen, para empezar a documentar el proyecto
+    
