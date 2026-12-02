@@ -8,6 +8,7 @@
 
 
 #include "estudiante.h"
+#include "asignatura.h"
 #include <iostream>
 #include <string>
 #include <list>

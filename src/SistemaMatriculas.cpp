@@ -1,6 +1,11 @@
 #include "SistemaMatriculas.h"
+#include "estudiante.h"
+#include "asignatura.h"
+
+
 void SistemaMatriculas::altaEstudiante(int id, const string& nombre) {
-    bool insertado = estudiantes.insert({id, Estudiante(id, nombre)}).second;
+    Estudiante e(id, nombre);
+    bool insertado = estudiantes.insert({id, e}).second;
     if (!insertado) {
         cout << "Error: Esta clave ya tiene un estudiante asociado." << endl;
     } else {
@@ -18,7 +23,8 @@ void SistemaMatriculas::bajaEstudiante(int id) {
 
 /* --- Gestión de asignaturas --- */
 void SistemaMatriculas::crearAsignatura(const string& nombre) {
-    bool insertado = asignaturas.insert({nombre, Asignatura(nombre)}).second;
+    Asignatura a(nombre);
+    bool insertado = asignaturas.insert({nombre, a}).second;
     if (!insertado) {
         cout << "Error: La asignatura ya existe." << endl;
     }else{
