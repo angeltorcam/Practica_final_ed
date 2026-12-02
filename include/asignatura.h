@@ -1,3 +1,5 @@
+#ifndef ASIGNATURA_H
+#define ASIGNATURA_H
 /**
  * @file asignatura.cpp
  * @brief Implementación de la clase Asignatura, que representa una asignatura con un
@@ -36,3 +38,5 @@ using namespace std;
         void mostrar() const;
         
 };
+
+#endif
