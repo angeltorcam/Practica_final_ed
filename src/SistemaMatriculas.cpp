@@ -44,7 +44,7 @@ void SistemaMatriculas::matricular(int id,const string& asignatura) {
     if(estudiantes.find(id)==estudiantes.end()){
         cout <<"El estudiante no exixte"<<endl;
     }else{
-        if(matriculas.find(asignatura) != matriculas.end()){
+        if(asignaturas.find(asignatura) != asignaturas.end()){
             bool insertado=matriculas[asignatura].insert(id).second;
             if(insertado){
                 cout<<"Estudiante matriculado correctamente" << endl;
@@ -73,5 +73,46 @@ void SistemaMatriculas::desmatricular(int id, const string& asignatura) {
         }else{
             cout <<"La asignatura no existe" << endl;
         }
+    }
+}
+
+void SistemaMatriculas::listarEstudiantesMatriculados(const string& nombreAsignatura){
+    if(matriculas.find(nombreAsignatura)!=matriculas.end()){
+        cout<<"Id de alumnos matriculados en "<<nombreAsignatura<< ":"<<endl;
+        for(const auto &pair:matriculas){
+            for(const int i :pair.second){
+                cout <<i<<endl;
+            }
+        }
+    }else{
+        cout<<"No se ha encontrado la asignatura"<<endl;
+    }
+}
+
+void SistemaMatriculas::listarAsignaturasMatriculadas(int idEstudiante){
+    if(estudiantes.find(idEstudiante)!=estudiantes.end()){
+        for(const auto pair:estudiantes){
+            pair.second.mostrar();
+            cout<<"Asignaturas matriculadas: "<<endl;
+            for(const auto pair2:matriculas){
+                if(pair2.second.find(pair.second.getId())!=pair2.second.end()){
+                    cout<<pair2.first<<endl;
+                }
+            }
+        }
+    }else{
+        cout<<"No se ha encontrado al estudiante"<<endl;
+    }
+}
+
+
+void SistemaMatriculas::listarEstudiantes(){
+    for(const auto pair:estudiantes){
+        pair.second.mostrar();
+    }
+}
+void SistemaMatriculas::listarAsignaturas(){
+    for(const auto pair:asignaturas){
+        pair.second.mostrar();
     }
 }

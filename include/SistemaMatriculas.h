@@ -44,6 +44,13 @@ void eliminarAsignatura(const string& nombre);
 void matricular(int id,const string& asignatura);
 
 void desmatricular(int id, const string& asignatura);
+
+void listarEstudiantesMatriculados(const string& nombreAsignatura);
+
+void listarAsignaturasMatriculadas(int idEstudiante);
+
+void listarEstudiantes();
+void listarAsignaturas();
 };
 
 #endif 
