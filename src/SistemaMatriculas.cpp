@@ -79,10 +79,8 @@ void SistemaMatriculas::desmatricular(int id, const string& asignatura) {
 void SistemaMatriculas::listarEstudiantesMatriculados(const string& nombreAsignatura){
     if(matriculas.find(nombreAsignatura)!=matriculas.end()){
         cout<<"Id de alumnos matriculados en "<<nombreAsignatura<< ":"<<endl;
-        for(const auto &pair:matriculas){
-            for(const int i :pair.second){
-                cout <<i<<endl;
-            }
+        for(const int id:matriculas.at(nombreAsignatura)){
+            cout << id << endl;
         }
     }else{
         cout<<"No se ha encontrado la asignatura"<<endl;
