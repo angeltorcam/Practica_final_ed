@@ -38,8 +38,12 @@ cout << "probar desmatriculacion:" << endl;
 cout << "--------------------" << endl;
 sistema.desmatricular(3, "Estructuras de Datos");
 sistema.listarAsignaturasMatriculadas(3);
+cout << "--------------------" << endl;
+cout << "probar listar acciones:" << endl;
+cout << "--------------------" << endl;
 
-// ...
+sistema.listarAcciones();
+
 return 0;
 
 }

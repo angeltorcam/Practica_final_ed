@@ -11,7 +11,7 @@
 #include "asignatura.h"
 #include <iostream>
 #include <string>
-#include <list>
+#include <vector>
 #include <map>
 #include <set>
 
@@ -29,6 +29,8 @@ map<string, Asignatura> asignaturas;
 
 // Asignatura -> IDs estudiantes
 map<string, set<int>> matriculas;
+
+vector<string> acciones; // Vector para almacenar las acciones realizadas
 
 public:
 
@@ -51,6 +53,8 @@ void listarAsignaturasMatriculadas(int idEstudiante);
 
 void listarEstudiantes();
 void listarAsignaturas();
+void listarAcciones() const ;
+
 };
 
 #endif 
