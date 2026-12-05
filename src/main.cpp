@@ -36,13 +36,29 @@ sistema.listarEstudiantesMatriculados("Estructuras de Datos");
 cout << "--------------------" << endl;
 cout << "probar desmatriculacion:" << endl;
 cout << "--------------------" << endl;
-sistema.desmatricular(3, "Estructuras de Datos");
 sistema.listarAsignaturasMatriculadas(3);
+cout << "--------------------" << endl;
+cout << "probar baja estudiante:" << endl;
+cout << "--------------------" << endl;
+sistema.bajaEstudiante(3);
 cout << "--------------------" << endl;
 cout << "probar listar acciones:" << endl;
 cout << "--------------------" << endl;
 
 sistema.listarAcciones();
+cout << "--------------------" << endl;
+cout << "Listado de comprobacion:" << endl;
+cout << "--------------------" << endl;
+sistema.listarEstudiantes();
+cout << "--------------------" << endl;
+cout << "Deshaciendo acción:" << endl;
+cout << "--------------------" << endl;
+sistema.deshacerAccion();
+cout << "--------------------" << endl;
+cout << "Listado de comprobacion:" << endl;
+cout << "--------------------" << endl;
+sistema.listarEstudiantes();
+sistema.listarAsignaturasMatriculadas(3);
 
 return 0;
 
