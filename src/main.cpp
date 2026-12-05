@@ -44,8 +44,8 @@ sistema.bajaEstudiante(3);
 cout << "--------------------" << endl;
 cout << "probar listar acciones:" << endl;
 cout << "--------------------" << endl;
-
 sistema.listarAcciones();
+
 cout << "--------------------" << endl;
 cout << "Listado de comprobacion:" << endl;
 cout << "--------------------" << endl;
@@ -58,8 +58,14 @@ cout << "--------------------" << endl;
 cout << "Listado de comprobacion:" << endl;
 cout << "--------------------" << endl;
 sistema.listarEstudiantes();
+cout << "--------------------" << endl;
+cout << "Listado de comprobacion:" << endl;
+cout << "--------------------" << endl;
 sistema.listarAsignaturasMatriculadas(3);
-
+cout << "--------------------" << endl;
+cout << "probar listar acciones:" << endl;
+cout << "--------------------" << endl;
+sistema.listarAcciones();
 return 0;
 
 }

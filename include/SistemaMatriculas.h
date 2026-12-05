@@ -31,20 +31,19 @@ map<string, Asignatura> asignaturas;
 // Asignatura -> IDs estudiantes
 map<string, set<int>> matriculas;
 
-vector<string> acciones; // Vector para almacenar las acciones realizadas
 
 vector<Accion> historialAcciones; // Historial de acciones para deshacer
 
 public:
 
 /* --- Gestión de estudiantes --- */
-void altaEstudiante(int id, const string& nombre);
-void bajaEstudiante(int id);
+void altaEstudiante(int id, const string& nombre,bool desdedeshacer=false);
+void bajaEstudiante(int id,bool desdedeshacer=false);
 
 /* --- Gestión de asignaturas --- */
-void crearAsignatura(const string& nombre);
+void crearAsignatura(const string& nombre, bool desdedeshacer=false);
 
-void eliminarAsignatura(const string& nombre);
+void eliminarAsignatura(const string& nombre,bool desdedeshacer=false);
 
 void matricular(int id,const string& asignatura, bool desdefuera=false);
 

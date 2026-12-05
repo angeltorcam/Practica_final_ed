@@ -3,29 +3,40 @@
 #include "asignatura.h"
 
 
-void SistemaMatriculas::altaEstudiante(int id, const string& nombre) {
+void SistemaMatriculas::altaEstudiante(int id, const string& nombre,bool desdedeshacer) {
     Estudiante e(id, nombre);
     bool insertado = estudiantes.insert({id, e}).second;
     if (!insertado) {
         cout << "Error: Esta clave ya tiene un estudiante asociado." << endl;
     } else {
-        Accion accion(TipoAccion::ALTA_ESTUDIANTE, "Estudiante dado de alta", id, nombre);
+        if(!desdedeshacer){
+            Accion accion(TipoAccion::ALTA_ESTUDIANTE, "Estudiante dado de alta", id, nombre);
+            historialAcciones.push_back(accion);
+        }
         cout << "Estudiante dado de alta correctamente." << endl;
-        historialAcciones.push_back(accion);
     }
 }
-void SistemaMatriculas::bajaEstudiante(int id) {
+void SistemaMatriculas::bajaEstudiante(int id, bool desdedeshacer) {
     if(estudiantes.find(id) != estudiantes.end()) {
 
-        Accion accion(TipoAccion::BAJA_ESTUDIANTE, "Estudiante dado de baja", id, estudiantes.at(id).getNombre());
+        Accion accion; // Declárala fuera para que exista en toda la función
+        if (!desdedeshacer) {
+            accion = Accion(TipoAccion::BAJA_ESTUDIANTE, "Estudiante dado de baja", id, estudiantes.at(id).getNombre());
+        }
+
         for (auto& pair : matriculas) {
-            if(pair.second.find(id) != pair.second.end()) {
-                Accionsecundaria accionSecundaria(TipoAccion::DESMATRICULAR, "Estudiante desmatriculado", id, estudiantes.at(id).getNombre(), pair.first);
-                accion.anadirAccion(accionSecundaria);
+            if (pair.second.find(id) != pair.second.end()) {
+                if (!desdedeshacer) {
+                    Accionsecundaria accionSecundaria(TipoAccion::DESMATRICULAR, "Estudiante desmatriculado", id, estudiantes.at(id).getNombre(), pair.first);
+                    accion.anadirAccion(accionSecundaria);
+                }
                 desmatricular(id, pair.first, true);
             }
         }
-        historialAcciones.push_back(accion);
+
+        if (!desdedeshacer) {
+            historialAcciones.push_back(accion); // Guárdala al final, cuando ya tiene todas sus secundarias
+        }
         cout << "Estudiante dado de baja correctamente." << endl;
         estudiantes.erase(id);
     } else {
@@ -35,29 +46,34 @@ void SistemaMatriculas::bajaEstudiante(int id) {
 }
 
 /* --- Gestión de asignaturas --- */
-void SistemaMatriculas::crearAsignatura(const string& nombre) {
+void SistemaMatriculas::crearAsignatura(const string& nombre, bool desdedeshacer) {
     Asignatura a(nombre);
     bool insertado = asignaturas.insert({nombre, a}).second;
     if (!insertado) {
         cout << "Error: La asignatura ya existe." << endl;
     }else{
         matriculas[nombre] = set<int>(); // Inicializa el conjunto de estudiantes matriculados para la nueva asignatura
-        Accion accion(TipoAccion::CREAR_ASIGNATURA, "Asignatura creada", -1, "", nombre);
+        if(!desdedeshacer){
+            Accion accion(TipoAccion::CREAR_ASIGNATURA, "Asignatura creada", -1, "", nombre);
+            historialAcciones.push_back(accion);
+        }
         cout << "Asignatura creada correctamente." << endl;
-        historialAcciones.push_back(accion);
     }
 }
 
-void SistemaMatriculas::eliminarAsignatura(const string& nombre) {
+void SistemaMatriculas::eliminarAsignatura(const string& nombre, bool desdedeshacer) {
     if(asignaturas.find(nombre) != asignaturas.end()) {
-        Accion accion(TipoAccion::ELIMINAR_ASIGNATURA, "Asignatura eliminada", -1, "", nombre);
-        for (int id : matriculas[nombre]) {
-            Accionsecundaria accionSecundaria(TipoAccion::DESMATRICULAR, "Estudiante desmatriculado", id, estudiantes.at(id).getNombre(), nombre);
-            accion.anadirAccion(accionSecundaria);
+        if(!desdedeshacer){
+            Accion accion(TipoAccion::ELIMINAR_ASIGNATURA, "Asignatura eliminada", -1, "", nombre);
+            //Este bucle solamente simula el desmatricular solo que no se hace pq luego se borrara
+            for (int id : matriculas[nombre]) {
+                Accionsecundaria accionSecundaria(TipoAccion::DESMATRICULAR, "Estudiante desmatriculado", id, estudiantes.at(id).getNombre(), nombre);
+                accion.anadirAccion(accionSecundaria);
+            }
+            historialAcciones.push_back(accion);
         }
         matriculas.erase(nombre);
         asignaturas.erase(nombre);
-        historialAcciones.push_back(accion);
         cout << "Asignatura eliminada correctamente." << endl;
     } else {
         cout << "Error: La asignatura no existe." << endl;
@@ -151,37 +167,37 @@ void SistemaMatriculas::listarAcciones() const {
     for (const auto & accion : historialAcciones) {
         accion.mostrar();  
     }
-};
+}
 
 void SistemaMatriculas::deshacer(TipoAccion tipoAccion, int id, const string& nombre, const string& asignatura) {
     cout << "Deshaciendo acciones del tipo: ";
     switch (tipoAccion) {
         case TipoAccion::ALTA_ESTUDIANTE:
             cout << "Dando de baja" << endl;
-            bajaEstudiante(id);
+            bajaEstudiante(id,true);
             break;
         case TipoAccion::BAJA_ESTUDIANTE:
             cout << "dando de alta" << endl;
-            altaEstudiante(id, nombre);
+            altaEstudiante(id, nombre,true);
             break;
         case TipoAccion::CREAR_ASIGNATURA:
             cout << "Borrando asignatura" << endl;
-            eliminarAsignatura(asignatura);
+            eliminarAsignatura(asignatura,true);
             break;
         case TipoAccion::ELIMINAR_ASIGNATURA:
             cout << "Creando asignatura" << endl;
-            crearAsignatura(asignatura);
+            crearAsignatura(asignatura,true);
             break;
         case TipoAccion::MATRICULAR:
             cout << "Deshaciendo matrícula" << endl;
-            desmatricular(id, asignatura);
+            desmatricular(id, asignatura,true);
             break;
         case TipoAccion::ENCOLAR:
             cout << "ENCOLAR" << endl;
             break;
         case TipoAccion::DESMATRICULAR:
             cout << "Matriculando" << endl;
-            matricular(id, asignatura);
+            matricular(id, asignatura,true);
             break;
         case TipoAccion::SALIR_ESPERA:
             cout << "SALIR_ESPERA" << endl;

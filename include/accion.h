@@ -54,6 +54,7 @@ class Accion {
     
     public:
     Accion(TipoAccion tipo,string descripcion, int id, const string& nombre="", const string& asignatura="") ;
+    Accion()=default;
     void anadirAccion(Accionsecundaria accion);
     void mostrar() const;
     TipoAccion getTipoAccion() const { return tipo; }
