@@ -1,6 +1,9 @@
 1	Estructura de Datos
-1	Programación
-3	Estructura de Datos
-2	Inteligencia Artificial
-2	Programación
 2	Estructura de Datos
+3	Estructura de Datos
+1	Inteligencia Artificial
+2	Inteligencia Artificial
+3	Inteligencia Artificial
+1	Programación
+2	Programación
+3	Programación
