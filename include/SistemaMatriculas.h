@@ -10,6 +10,7 @@
 #include "estudiante.h"
 #include "asignatura.h"
 #include "accion.h"
+#include <list>
 #include <iostream>
 #include <string>
 #include <vector>
@@ -58,6 +59,20 @@ void listarAsignaturas();
 void listarAcciones() const ;
 void deshacer(TipoAccion tipoAccion, int id, const string& nombre, const string& asignatura);  
 void deshacerAccion();  
+
+/**
+ * @brief Obtiene el expediente de un estudiante.
+ * @param id El ID del estudiante.
+ * @return Una lista de strings que representa el expediente del estudiante.
+ */
+list<string> obtenerExpediente(int id) const;  
+
+
+/**
+ * @brief Muestra el expediente de un estudiante.
+ * @param id El ID del estudiante.
+ */
+void mostrarExpediente(int id) const;
 };
 
 #endif 

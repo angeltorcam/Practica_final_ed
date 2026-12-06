@@ -81,6 +81,7 @@ void SistemaMatriculas::eliminarAsignatura(const string& nombre, bool desdedesha
 }
 
 void SistemaMatriculas::matricular(int id,const string& asignatura , bool desdefuera) {
+    auto itEst = estudiantes.find(id);
     if(estudiantes.find(id)==estudiantes.end()){
         cout <<"El estudiante no exixte"<<endl;
     }else{
@@ -91,6 +92,7 @@ void SistemaMatriculas::matricular(int id,const string& asignatura , bool desdef
                     Accion accion(TipoAccion::MATRICULAR, "Estudiante matriculado", id, estudiantes.at(id).getNombre(), asignatura);
                     historialAcciones.push_back(accion);
                 }
+                itEst->second.registrarAsignatura(asignatura);
                 cout<<"Estudiante matriculado correctamente" << endl;
             }else{
                 cout <<"Error al matricular al estudiante" << endl;
@@ -219,5 +221,28 @@ void SistemaMatriculas::deshacerAccion() {
         cout << "Acción deshecha correctamente." << endl;
     } else {
         cout << "No hay acciones para deshacer." << endl;
+    }
+}
+
+list<string> SistemaMatriculas::obtenerExpediente(int id) const {
+    list<string> expediente;
+    auto it = estudiantes.find(id);
+    if (it != estudiantes.end()) {
+        expediente.push_back("ID: " + to_string(it->second.getId()));
+        expediente.push_back("Nombre: " + it->second.getNombre());
+        expediente.push_back("Asignaturas matriculadas historicamente:");
+        for (const auto& asig : it->second.getHistorial()) {
+            expediente.push_back(" - " + asig);
+        }
+    } else {
+        expediente.push_back("Error: El estudiante no existe.");
+    }
+    return expediente;
+}
+
+void SistemaMatriculas::mostrarExpediente(int id) const {
+    list<string> expediente = obtenerExpediente(id);
+    for (const auto& linea : expediente) {
+        cout << linea << endl;
     }
 }

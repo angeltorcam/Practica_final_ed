@@ -69,6 +69,7 @@ void mostrarMenu() {
     cout << "10. Desmatricular a un estudiante de una asignatura" << endl;
     cout << "11. Listar acciones realizadas" << endl;
     cout << "12. Deshacer última acción" << endl;
+    cout << "13. Mostrar expediente de un estudiante" << endl;
     cout << "0. Salir" << endl;
 }
 
@@ -152,6 +153,12 @@ do {
             break;
         case 12:
             sistema.deshacerAccion();
+            break;
+        case 13:
+            int idEst;
+            cout << "Ingrese el ID del estudiante para mostrar su expediente: ";
+            cin >> idEst;
+            sistema.mostrarExpediente(idEst);
             break;
         default:
             cout << "Opción no válida. " << endl;
