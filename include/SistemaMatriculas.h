@@ -58,7 +58,6 @@ void listarAsignaturas();
 void listarAcciones() const ;
 void deshacer(TipoAccion tipoAccion, int id, const string& nombre, const string& asignatura);  
 void deshacerAccion();  
-
 };
 
 #endif 

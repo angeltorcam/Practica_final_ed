@@ -50,7 +50,21 @@ class Estudiante {
          * @brief Muestra la información del estudiante en la consola.
          */
         void mostrar() const;
+        
+        /**
+         * @brief Ordena los estudiantes por ID.
+         * @param otro El otro estudiante con el que comparar.
+         * @return true si el ID del estudiante es menor que el del otro, false en caso contrario.
+         */
+        bool operator<(const Estudiante& otro) const { return id < otro.id; }
 
+        /**
+         * @brief Operador de entrada para leer estudiantes desde un flujo.
+         * @param is El flujo de entrada.
+         * @param est El conjunto de estudiantes.
+         * @return El flujo de entrada.
+         */
+        friend istream & operator>>(istream & is, set<Estudiante> & est);
 };
 
 #endif  

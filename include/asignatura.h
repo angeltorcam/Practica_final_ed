@@ -7,6 +7,7 @@
 
 
 #include <iostream>
+#include <fstream>
 #include <map>
 #include <set>
 #include <string>
@@ -36,6 +37,19 @@ using namespace std;
          * @brief Muestra la información de la asignatura en la consola.
          */
         void mostrar() const;
+
+        /** 
+         * @brief Ordena las asignaturas alfabéticamente por nombre.  
+         */
+        bool operator<(const Asignatura& otra) const { return nombre < otra.nombre; }
+
+        /**
+         * @brief Operador de entrada para leer asignaturas desde un flujo.
+         * @param is El flujo de entrada.
+         * @param asig El conjunto de asignaturas.
+         * @return El flujo de entrada.
+         */
+        friend istream & operator>>(istream & is, set<Asignatura> & asig);
         
 };
 
