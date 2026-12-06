@@ -67,17 +67,18 @@ void mostrarMenu() {
     cout << "8. Eliminar una asignatura" << endl;
     cout << "9. Matricular a un estudiante en una asignatura" << endl;
     cout << "10. Desmatricular a un estudiante de una asignatura" << endl;
-    cout << "11. Listar acciones realizadas" << endl;
-    cout << "12. Deshacer última acción" << endl;
+    cout << "11. Cargar datos estudiantes desde archivo" << endl;
+    cout << "12. Cargar datos asignaturas desde archivo" << endl;
+    cout << "13. Cargar datos matriculas desde archivo" << endl;
+    cout << "14. Listar acciones realizadas" << endl;
+    cout << "15. Deshacer última acción" << endl;
     cout << "0. Salir" << endl;
 }
 
 int main() {
 SistemaMatriculas sistema;
 
-cargarEstudiantes(sistema, "data/estudiantes.txt");
-cargarAsignaturas(sistema, "data/asignaturas.txt");
-cargarMatriculas(sistema, "data/matriculas.txt");
+
 
 int opcion;
 
@@ -147,10 +148,31 @@ do {
             sistema.desmatricular(idEst, nombreAsig);
             break;
         }
-        case 11:
+        case 11: {
+            string ficheroEstudiantes;
+            cout << "Ingrese el nombre del fichero de estudiantes: ";
+            cin >> ficheroEstudiantes;
+            cargarEstudiantes(sistema, ficheroEstudiantes);
+            break;
+        }
+        case 12: {
+            string ficheroAsignaturas;
+            cout << "Ingrese el nombre del fichero de asignaturas: ";
+            cin >> ficheroAsignaturas;
+            cargarAsignaturas(sistema, ficheroAsignaturas);
+            break;
+        }
+        case 13: {
+            string ficheroMatriculas;
+            cout << "Ingrese el nombre del fichero de matriculas: ";
+            cin >> ficheroMatriculas;
+            cargarMatriculas(sistema, ficheroMatriculas);
+            break;
+        }
+        case 14:
             sistema.listarAcciones();
             break;
-        case 12:
+        case 15:
             sistema.deshacerAccion();
             break;
         default:
@@ -160,7 +182,12 @@ do {
 } while (opcion != 0);
 
 return 0;
-
+/*
+rutas:
+data/estudiantes.txt
+data/asignaturas.txt
+data/matriculas.txt
+*/
 
 /**sistema.listarEstudiantes();
 sistema.listarAsignaturas();
