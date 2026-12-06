@@ -16,3 +16,13 @@ istream & operator>>(istream & is, set<Estudiante> & est) {
     }
     return is;
 }
+
+void Estudiante::registrarAsignatura(const string& nombreAsignatura) {
+    for ( const auto& asignatura : historial) {
+        if (asignatura == nombreAsignatura) {
+            return; 
+        }
+    }
+    historial.push_back(nombreAsignatura);
+}
+

@@ -13,6 +13,7 @@
 #include <iostream> 
 #include <string>
 #include <map>
+#include <list>
 #include <set>
 using namespace std;
 
@@ -26,6 +27,7 @@ class Estudiante {
     private:
         int id;
         string nombre;
+        list<string> historial;
     public:
         /**
          * @brief Constructor de la clase Estudiante.
@@ -65,6 +67,18 @@ class Estudiante {
          * @return El flujo de entrada.
          */
         friend istream & operator>>(istream & is, set<Estudiante> & est);
+
+        /**
+         * @brief Registra una asignatura para el historial del estudiante.
+         * @param asignatura La asignatura a registrar.
+         */
+        void registrarAsignatura(const string &asignatura);
+
+        /**
+         * @brief Obtiene el historial del estudiante.
+         * @return El historial del estudiante.
+         */
+        const list<string> & getHistorial() const { return historial; }
 };
 
 #endif  

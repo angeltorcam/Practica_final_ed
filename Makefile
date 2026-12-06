@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 CXX = g++
 CXXFLAGS = -std=c++11 -Wall -Wextra -g -Iinclude
 
@@ -21,3 +22,19 @@ clean:
 	rm -rf $(BUILD_DIR)
 
 .PHONY: sistemaMatriculas clean
+=======
+CXX = g++
+CXXFLAGS = -std=c++11 -Wall -Wextra -g -Iinclude
+
+SRC = $(wildcard src/*.cpp)
+OBJ = $(SRC:.cpp=.o)
+
+matriculas: $(OBJ)
+	$(CXX) $(CXXFLAGS) -o $@ $^
+
+%.o: %.cpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+clean:
+	rm -f $(OBJ) matriculas
+>>>>>>> c19b8a35820d440d8a3e69367882faa90e29caff

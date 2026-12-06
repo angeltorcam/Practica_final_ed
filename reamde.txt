@@ -1,3 +1,4 @@
 USO DE LLM(Victor)
     -Por ahora he usado la IA para que me diga los comandos basicos de doxygen, para empezar a documentar el proyecto
+    -Tambien la he usado para ver que estructura era mejor para el expediente y para ver un poco la logica y que no se añadieran mas de una vez la misma asignatura
     
