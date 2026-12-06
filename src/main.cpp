@@ -38,8 +38,8 @@ void cargarMatriculas(SistemaMatriculas& sistema, const string& fichero) {
 
     string id, asignatura;
     while(getline(f, id, '\t') && getline(f, asignatura)) {
-        int id_int = stoi(id);
-        sistema.matricular(id_int, asignatura, true);
+        try { sistema.matricular(stoi(id), asignatura, true); }
+        catch (const exception&) { cout << "Línea inválida: " << id << endl; }
     }
 }
 
@@ -176,7 +176,8 @@ do {
             sistema.deshacerAccion();
             break;
         default:
-            cout << "Opción no válida. " << endl;
+            if(opcion!=0)
+                cout << "Opción no válida. " << endl;
             break;
     }
 } while (opcion != 0);

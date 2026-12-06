@@ -10,8 +10,10 @@
 #include "estudiante.h"
 #include "asignatura.h"
 #include "accion.h"
+#include <cctype>
 #include <iostream>
 #include <string>
+#include <algorithm>
 #include <vector>
 #include <map>
 #include <set>
@@ -34,20 +36,21 @@ map<string, set<int>> matriculas;
 
 vector<Accion> historialAcciones; // Historial de acciones para deshacer
 
+void deshacer(TipoAccion tipoAccion, int id, const string& nombre, const string& asignatura);  
 public:
 
 /* --- Gestión de estudiantes --- */
-void altaEstudiante(int id, const string& nombre,bool desdedeshacer=false);
-void bajaEstudiante(int id,bool desdedeshacer=false);
+void altaEstudiante(int id, const string& nombre,bool registrar=false);
+void bajaEstudiante(int id,bool registrar=false);
 
 /* --- Gestión de asignaturas --- */
-void crearAsignatura(const string& nombre, bool desdedeshacer=false);
+void crearAsignatura(const string& nombre, bool registrar=false);
 
-void eliminarAsignatura(const string& nombre,bool desdedeshacer=false);
+void eliminarAsignatura(const string& nombre,bool registrar=false);
 
-void matricular(int id,const string& asignatura, bool desdefuera=false);
+void matricular(int id,const string& asignatura, bool registrar=false);
 
-void desmatricular(int id, const string& asignatura, bool desdefuera=false);
+void desmatricular(int id, const string& asignatura, bool registrar=false);
 
 void listarEstudiantesMatriculados(const string& nombreAsignatura);
 
@@ -56,8 +59,8 @@ void listarAsignaturasMatriculadas(int idEstudiante);
 void listarEstudiantes();
 void listarAsignaturas();
 void listarAcciones() const ;
-void deshacer(TipoAccion tipoAccion, int id, const string& nombre, const string& asignatura);  
 void deshacerAccion();  
+
 };
 
 #endif 

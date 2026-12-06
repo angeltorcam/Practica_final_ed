@@ -2,31 +2,40 @@
 #include "estudiante.h"
 #include "asignatura.h"
 
+string aMinusculas(string s) {
+    for (char& c : s) {
+        c = tolower(c);
+    }
+    return s;
+}
+bool buscarEnminusculas(const string& s1, const string& s2) {
+    return aMinusculas(s1) == aMinusculas(s2);
+}
 
-void SistemaMatriculas::altaEstudiante(int id, const string& nombre,bool desdedeshacer) {
+void SistemaMatriculas::altaEstudiante(int id, const string& nombre,bool registrar) {
     Estudiante e(id, nombre);
     bool insertado = estudiantes.insert({id, e}).second;
     if (!insertado) {
         cout << "Error: Esta clave ya tiene un estudiante asociado." << endl;
     } else {
-        if(!desdedeshacer){
+        if(!registrar){
             Accion accion(TipoAccion::ALTA_ESTUDIANTE, "Estudiante dado de alta", id, nombre);
             historialAcciones.push_back(accion);
         }
         cout << "Estudiante dado de alta correctamente." << endl;
     }
 }
-void SistemaMatriculas::bajaEstudiante(int id, bool desdedeshacer) {
+void SistemaMatriculas::bajaEstudiante(int id, bool registrar) {
     if(estudiantes.find(id) != estudiantes.end()) {
 
         Accion accion; // Declárala fuera para que exista en toda la función
-        if (!desdedeshacer) {
+        if (!registrar) {
             accion = Accion(TipoAccion::BAJA_ESTUDIANTE, "Estudiante dado de baja", id, estudiantes.at(id).getNombre());
         }
 
         for (auto& pair : matriculas) {
             if (pair.second.find(id) != pair.second.end()) {
-                if (!desdedeshacer) {
+                if (!registrar) {
                     Accionsecundaria accionSecundaria(TipoAccion::DESMATRICULAR, "Estudiante desmatriculado", id, estudiantes.at(id).getNombre(), pair.first);
                     accion.anadirAccion(accionSecundaria);
                 }
@@ -34,7 +43,7 @@ void SistemaMatriculas::bajaEstudiante(int id, bool desdedeshacer) {
             }
         }
 
-        if (!desdedeshacer) {
+        if (!registrar) {
             historialAcciones.push_back(accion); // Guárdala al final, cuando ya tiene todas sus secundarias
         }
         cout << "Estudiante dado de baja correctamente." << endl;
@@ -46,14 +55,21 @@ void SistemaMatriculas::bajaEstudiante(int id, bool desdedeshacer) {
 }
 
 /* --- Gestión de asignaturas --- */
-void SistemaMatriculas::crearAsignatura(const string& nombre, bool desdedeshacer) {
+void SistemaMatriculas::crearAsignatura(const string& nombre, bool registrar) {
     Asignatura a(nombre);
+    
+    for (const auto& pair : asignaturas) {
+        if (buscarEnminusculas(pair.first, nombre)) {
+            cout << "Error: La asignatura ya existe." << endl;
+            return;
+        }
+    }
     bool insertado = asignaturas.insert({nombre, a}).second;
     if (!insertado) {
         cout << "Error: La asignatura ya existe." << endl;
     }else{
         matriculas[nombre] = set<int>(); // Inicializa el conjunto de estudiantes matriculados para la nueva asignatura
-        if(!desdedeshacer){
+        if(!registrar){
             Accion accion(TipoAccion::CREAR_ASIGNATURA, "Asignatura creada", -1, "", nombre);
             historialAcciones.push_back(accion);
         }
@@ -61,9 +77,9 @@ void SistemaMatriculas::crearAsignatura(const string& nombre, bool desdedeshacer
     }
 }
 
-void SistemaMatriculas::eliminarAsignatura(const string& nombre, bool desdedeshacer) {
+void SistemaMatriculas::eliminarAsignatura(const string& nombre, bool registrar) {
     if(asignaturas.find(nombre) != asignaturas.end()) {
-        if(!desdedeshacer){
+        if(!registrar){
             Accion accion(TipoAccion::ELIMINAR_ASIGNATURA, "Asignatura eliminada", -1, "", nombre);
             //Este bucle solamente simula el desmatricular solo que no se hace pq luego se borrara
             for (int id : matriculas[nombre]) {
@@ -80,14 +96,14 @@ void SistemaMatriculas::eliminarAsignatura(const string& nombre, bool desdedesha
     }
 }
 
-void SistemaMatriculas::matricular(int id,const string& asignatura , bool desdefuera) {
+void SistemaMatriculas::matricular(int id,const string& asignatura , bool registrar) {
     if(estudiantes.find(id)==estudiantes.end()){
         cout <<"El estudiante no exixte"<<endl;
     }else{
         if(asignaturas.find(asignatura) != asignaturas.end()){
             bool insertado=matriculas[asignatura].insert(id).second;
             if(insertado){
-                if(!desdefuera){
+                if(!registrar){
                     Accion accion(TipoAccion::MATRICULAR, "Estudiante matriculado", id, estudiantes.at(id).getNombre(), asignatura);
                     historialAcciones.push_back(accion);
                 }
@@ -102,7 +118,7 @@ void SistemaMatriculas::matricular(int id,const string& asignatura , bool desdef
 
 }
 
-void SistemaMatriculas::desmatricular(int id, const string& asignatura, bool desdefuera) {
+void SistemaMatriculas::desmatricular(int id, const string& asignatura, bool registrar) {
     if(estudiantes.find(id)==estudiantes.end()){
         cout <<"El estudiante no exixte"<<endl;
     }else{
@@ -110,7 +126,7 @@ void SistemaMatriculas::desmatricular(int id, const string& asignatura, bool des
             //devuelve los numeros de elementos borrados entonces si es 1 ps es que ha borrado
             int borrado=matriculas[asignatura].erase(id);
             if(borrado>0){
-                if(!desdefuera){
+                if(!registrar){
                     Accion accion(TipoAccion::DESMATRICULAR, "Estudiante desmatriculado", id, estudiantes.at(id).getNombre(), asignatura);
                     historialAcciones.push_back(accion);
                 }
@@ -221,3 +237,5 @@ void SistemaMatriculas::deshacerAccion() {
         cout << "No hay acciones para deshacer." << endl;
     }
 }
+
+
