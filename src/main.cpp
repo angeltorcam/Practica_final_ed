@@ -79,120 +79,114 @@ void mostrarMenu() {
 
 int main() {
 SistemaMatriculas sistema;
-cout << "--------------------" << endl;
-cout << "probar cargas:" << endl;
-cout << "--------------------" << endl;
-cargarEstudiantes(sistema,"data/estudiantes.txt");
-cargarAsignaturas(sistema,"data/asignaturas.txt");
-cargarMatriculas(sistema,"data/matriculas.txt");
 
 
-// int opcion;
+int opcion;
 
-// do {
-//     mostrarMenu();
-//     opcion = leerEntero("\nElija una opción: ");
+do {
+    mostrarMenu();
+    opcion = leerEntero("\nElija una opción: ");
 
-//     switch (opcion) {
-//         case 1:
-//             sistema.listarEstudiantes();
-//             break;
-//         case 2:
-//             sistema.listarAsignaturas();
-//             break;
-//         case 3: {
-//             string nombreAsig;
-//             cout << "Ingrese el nombre de la asignatura: ";
-//             getline(cin, nombreAsig);
-//             sistema.listarEstudiantesMatriculados(nombreAsig);
-//             break;
-//         }
-//         case 4: {
-//             int idEst = leerEntero("Ingrese el ID del estudiante: ");
-//             sistema.listarAsignaturasMatriculadas(idEst);
-//             break;
-//         }
-//         case 5: {
-//             string nombreEst;
-//             int idEst = leerEntero("Ingrese el ID del estudiante: ");
-//             cout << "Ingrese el nombre del estudiante: ";
-//             getline(cin, nombreEst);
-//             sistema.altaEstudiante(idEst, nombreEst);
-//             break;
-//         }
-//         case 6: {
-//             int idEst = leerEntero("Ingrese el ID del estudiante: ");
-//             sistema.bajaEstudiante(idEst);
-//             break;
-//         }
-//         case 7: {
-//             string nombreAsig;
-//             cout << "Ingrese el nombre de la asignatura: ";
-//             getline(cin, nombreAsig);
-//             sistema.crearAsignatura(nombreAsig);
-//             break;
-//         }
-//         case 8: {
-//             string nombreAsig;
-//             cout << "Ingrese el nombre de la asignatura: ";
-//             getline(cin, nombreAsig);
-//             sistema.eliminarAsignatura(nombreAsig);
-//             break;
-//         }
-//         case 9: {
-//             string nombreAsig;
-//             int idEst = leerEntero("Ingrese el ID del estudiante: ");
-//             cout << "Ingrese el nombre de la asignatura: ";
-//             getline(cin, nombreAsig);
-//             sistema.matricular(idEst, nombreAsig);
-//             break;
-//         }
-//         case 10: {
-//             string nombreAsig;
-//             int idEst = leerEntero("Ingrese el ID del estudiante: ");
-//             cout << "Ingrese el nombre de la asignatura: ";
-//             getline(cin, nombreAsig);
-//             sistema.desmatricular(idEst, nombreAsig);
-//             break;
-//         }
-//         case 11: {
-//             string ficheroEstudiantes;
-//             cout << "Ingrese el nombre del fichero de estudiantes: ";
-//             cin >> ficheroEstudiantes;
-//             cargarEstudiantes(sistema, ficheroEstudiantes);
-//             break;
-//         }
-//         case 12: {
-//             string ficheroAsignaturas;
-//             cout << "Ingrese el nombre del fichero de asignaturas: ";
-//             cin >> ficheroAsignaturas;
-//             cargarAsignaturas(sistema, ficheroAsignaturas);
-//             break;
-//         }
-//         case 13: {
-//             string ficheroMatriculas;
-//             cout << "Ingrese el nombre del fichero de matriculas: ";
-//             cin >> ficheroMatriculas;
-//             cargarMatriculas(sistema, ficheroMatriculas);
-//             break;
-//         }
-//         case 14:
-//             sistema.listarAcciones();
-//             break;
-//         case 15:
-//             sistema.deshacerAccion();
-//             break;
-//         case 16:{
-//             int idEst = leerEntero("Ingrese el ID del estudiante: ");
-//             sistema.mostrarExpediente(idEst);
-//             break;
-//         }
-//         default:
-//             if(opcion!=0)
-//                 cout << "Opción no válida. " << endl;
-//             break;
-//     }
-// } while (opcion != 0);
+    switch (opcion) {
+        case 1:
+            sistema.listarEstudiantes();
+            break;
+        case 2:
+            sistema.listarAsignaturas();
+            break;
+        case 3: {
+            string nombreAsig;
+            cout << "Ingrese el nombre de la asignatura: ";
+            getline(cin, nombreAsig);
+            sistema.listarEstudiantesMatriculados(nombreAsig);
+            break;
+        }
+        case 4: {
+            int idEst = leerEntero("Ingrese el ID del estudiante: ");
+            sistema.listarAsignaturasMatriculadas(idEst);
+            break;
+        }
+        case 5: {
+            string nombreEst;
+            int idEst = leerEntero("Ingrese el ID del estudiante: ");
+            cout << "Ingrese el nombre del estudiante: ";
+            getline(cin, nombreEst);
+            sistema.altaEstudiante(idEst, nombreEst);
+            break;
+        }
+        case 6: {
+            int idEst = leerEntero("Ingrese el ID del estudiante: ");
+            sistema.bajaEstudiante(idEst);
+            break;
+        }
+        case 7: {
+            string nombreAsig;
+            cout << "Ingrese el nombre de la asignatura: ";
+            getline(cin, nombreAsig);
+            sistema.crearAsignatura(nombreAsig);
+            break;
+        }
+        case 8: {
+            string nombreAsig;
+            cout << "Ingrese el nombre de la asignatura: ";
+            getline(cin, nombreAsig);
+            sistema.eliminarAsignatura(nombreAsig);
+            break;
+        }
+        case 9: {
+            string nombreAsig;
+            int idEst = leerEntero("Ingrese el ID del estudiante: ");
+            cout << "Ingrese el nombre de la asignatura: ";
+            getline(cin, nombreAsig);
+            sistema.matricular(idEst, nombreAsig);
+            break;
+        }
+        case 10: {
+            string nombreAsig;
+            int idEst = leerEntero("Ingrese el ID del estudiante: ");
+            cout << "Ingrese el nombre de la asignatura: ";
+            getline(cin, nombreAsig);
+            sistema.desmatricular(idEst, nombreAsig);
+            break;
+        }
+        case 11: {
+            string ficheroEstudiantes;
+            cout << "Ingrese el nombre del fichero de estudiantes: ";
+            cin >> ficheroEstudiantes;
+            cargarEstudiantes(sistema, ficheroEstudiantes);
+            break;
+        }
+        case 12: {
+            string ficheroAsignaturas;
+            cout << "Ingrese el nombre del fichero de asignaturas: ";
+            cin >> ficheroAsignaturas;
+            cargarAsignaturas(sistema, ficheroAsignaturas);
+            break;
+        }
+        case 13: {
+            string ficheroMatriculas;
+            cout << "Ingrese el nombre del fichero de matriculas: ";
+            cin >> ficheroMatriculas;
+            cargarMatriculas(sistema, ficheroMatriculas);
+            break;
+        }
+        case 14:
+            sistema.listarAcciones();
+            break;
+        case 15:
+            sistema.deshacerAccion();
+            break;
+        case 16:{
+            int idEst = leerEntero("Ingrese el ID del estudiante: ");
+            sistema.mostrarExpediente(idEst);
+            break;
+        }
+        default:
+            if(opcion!=0)
+                cout << "Opción no válida. " << endl;
+            break;
+    }
+} while (opcion != 0);
 
 return 0;
 
