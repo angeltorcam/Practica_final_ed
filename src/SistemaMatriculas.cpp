@@ -169,6 +169,7 @@ void SistemaMatriculas::matricular(int id, const string& asignatura, bool regist
         } else {
             bool insertado = matriculas[claveReal].insert(id).second;
             if (insertado) {
+                asignaturasPorAlumno[id]++; 
                 if (!registrar) {
                     Accion accion(TipoAccion::MATRICULAR, "Estudiante matriculado", id, itEst->second.getNombre(), claveReal);
                     historialAcciones.push_back(accion);
@@ -214,6 +215,7 @@ void SistemaMatriculas::desmatricular(int id, const string& asignatura, bool reg
     if (matriculas.find(claveReal) != matriculas.end()) {
         int borrado = matriculas[claveReal].erase(id);
         if (borrado > 0) {
+            asignaturasPorAlumno[id]--;
             Accion accion(TipoAccion::DESMATRICULAR, "Estudiante desmatriculado", id, itEst->second.getNombre(), claveReal);
             cout << "Estudiante desmatriculado correctamente" << endl;
 
@@ -411,4 +413,43 @@ void SistemaMatriculas::mostrarExpediente(int id) const {
     for (const auto& linea : expediente) {
         cout << linea << endl;
     }
+}
+
+
+int SistemaMatriculas::getNumeroAsignaturasMatriculadas(int idEstudiante) const {
+    auto itEst = asignaturasPorAlumno.find(idEstudiante);
+    if (itEst != asignaturasPorAlumno.end()) {
+        return itEst->second;
+    }
+    return 0;
+}
+
+void SistemaMatriculas::mostrarEstadisticas() const {
+    cout << "Número de estudiantes: " << estudiantes.size() << endl;
+    cout << "Número de asignaturas: " << asignaturas.size() << endl;
+    
+    string asigPop = "ninguna";
+    int maxMatriculados = 0;
+    int maxAlumnos = -1;
+    for (const auto& pair : matriculas) {
+        int numMatriculados = pair.second.size();
+        if (numMatriculados > maxMatriculados) {
+            maxMatriculados = numMatriculados;
+            asigPop = pair.first;
+        }
+    }
+
+    cout << "Asignatura con más estudiantes matriculados: " << asigPop << " (" << maxMatriculados << " estudiantes)" << endl;
+    string estPop = "ninguno";
+    for (const auto& pair : estudiantes) {
+        int idEstudiante = pair.first;
+        int numAsig = getNumeroAsignaturasMatriculadas(idEstudiante);
+        if (numAsig > maxAlumnos) {
+            maxAlumnos = numAsig;
+            estPop = to_string(pair.first);
+        }
+    }
+    cout << "Estudiante con más asignaturas matriculadas: " << estPop << " (" << maxAlumnos << " asignaturas)" << endl;
+    double media = estudiantes.empty() ? 0.0 : ((double)(asignaturasPorAlumno.size()) / estudiantes.size());
+    cout << "Media de asignaturas matriculadas por estudiante: " << media << endl;
 }

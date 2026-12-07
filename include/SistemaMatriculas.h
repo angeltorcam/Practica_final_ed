@@ -16,6 +16,7 @@
 #include <algorithm>
 #include <vector>
 #include <map>
+#include <unordered_map>
 #include <set>
 #include <deque>
 
@@ -39,6 +40,8 @@ class SistemaMatriculas {
 
         // Asignatura -> Lista de espera (IDs estudiantes)
         map<string, deque<int>> listaEspera;
+
+        unordered_map<int, int> asignaturasPorAlumno; // Almacena el número de asignaturas por estudiante
 
         vector<Accion> historialAcciones; // Historial de acciones para deshacer
 
@@ -86,6 +89,20 @@ class SistemaMatriculas {
         * @param id El ID del estudiante.
         */
         void mostrarExpediente(int id) const;
+
+
+        /**
+        * @brief Devuelve el numero de asignaturas de un alumno
+        * @param id El ID del estudiante.
+        * @return El número de asignaturas del estudiante.
+        */
+        int getNumeroAsignaturasMatriculadas(int id) const;
+
+
+        /**
+        * @brief Muestra estadísticas del sistema de matrículas.
+        */
+        void mostrarEstadisticas() const;
 };
 
 #endif 

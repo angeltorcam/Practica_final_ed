@@ -1,4 +1,4 @@
 USO DE LLM(Victor)
     -Por ahora he usado la IA para que me diga los comandos basicos de doxygen, para empezar a documentar el proyecto
     -Tambien la he usado para ver que estructura era mejor para el expediente y para ver un poco la logica y que no se añadieran mas de una vez la misma asignatura
-    
+    -Para el uso del unordenerep map y de la logica de mostrar expediente, y en el getNumeroAsignaturasMatriculadas para entender por que era asignaturasPorAlumnno.find y estudiantes.find

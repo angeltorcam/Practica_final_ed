@@ -195,6 +195,7 @@ do {
             } else {
                 cout << "La asignatura " << nombreAsig << " no existe o no tiene aforo definido." << endl;
             }
+            break;
         }
         case 18: {
             string nombreAsignatura;
@@ -203,6 +204,9 @@ do {
             sistema.listarEstudiantesEnListaEspera(nombreAsignatura);
             break;
         }
+        case 19:
+            sistema.mostrarEstadisticas();
+            break;
         default:
             if(opcion!=0)
                 cout << "Opción no válida. " << endl;
