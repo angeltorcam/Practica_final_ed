@@ -2,6 +2,11 @@
 #include "estudiante.h"
 #include "asignatura.h"
 
+/**
+ * @brief funcion que sirve para pasar una cadena a minusculas con la intecion de posteriormente compararlas
+ * @param  s cadena a convertir
+ * @return cadena en minusculas
+ */
 string aMinusculas(string s) {
     // Limpia posibles '\r' o espacios al final si vienen de ficheros Windows
     while (!s.empty() && (s.back() == '\r' || s.back() == ' ')) {
@@ -13,12 +18,23 @@ string aMinusculas(string s) {
     return s;
 }
 
+/**
+ * @brief Compara dos cadenas en minusculas.
+ * @param  s1 cadena a comparar
+ * @param  s2 cadena a comparar
+ * @return Devuelve bool dependiendo de si las cadenas coinciden o no
+ */
 bool buscarEnminusculas(const string& s1, const string& s2) {
     return aMinusculas(s1) == aMinusculas(s2);
 }
 
-// Busca la clave exacta en el mapa comparando en minúsculas.
-// Devuelve "" si no existe.
+// Va comparando la clave a buscar en minusculas con las claevs que ya existen tambien en minusculas si coinciden devuelve la clave normal
+/**
+ * @brief Funcion que se encarga de ir comparando las claves asignatura en minusculas con la otra cadena para ver si coinciden
+ * @param  asignaturas constante map<string, Asignatura> pasado por referencia
+ * @param  nombreBuscado clave que se busca
+ * @return Devuelve una cadena con la verdadera forma (es decir con sus mayusculas), si no se encuentra devuelve cadena vacia.
+ */
 string obtenerClaveReal(const map<string, Asignatura>& asignaturas, const string& nombreBuscado) {
     for (const auto& par : asignaturas) {
         if (buscarEnminusculas(par.first, nombreBuscado)) {
@@ -79,7 +95,7 @@ void SistemaMatriculas::crearAsignatura(const string& nombre, bool registrar) {
     Asignatura a(nombre);
     bool insertado = asignaturas.insert({nombre, a}).second;
     if (!insertado) {
-        cout << "Error: La asignatura ya existe." << endl;
+        cout << "Error: Al insertar la asignatura" << endl;
     } else {
         matriculas[nombre] = set<int>();
         if (!registrar) {
@@ -93,6 +109,7 @@ void SistemaMatriculas::crearAsignatura(const string& nombre, bool registrar) {
 void SistemaMatriculas::eliminarAsignatura(const string& nombre, bool registrar) {
     string claveReal = obtenerClaveReal(asignaturas, nombre);
     if (!claveReal.empty()) {
+        //Este bucle solo simula la desmatriculacion que es necesario para las acciones pero no se llega a ejecutar la funcion porq se limpia el set
         if (!registrar) {
             Accion accion(TipoAccion::ELIMINAR_ASIGNATURA, "Asignatura eliminada", -1, "", claveReal);
             for (int id : matriculas[claveReal]) {

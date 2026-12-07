@@ -1,6 +1,17 @@
+/**
+ * @file main.cpp
+ * @brief programa principal con el menu para usar el sistema de matriculas
+ * @author Angel Tortosa Camara, Victor Caravaca Muñoz, Nerea Lopez Roelas
+ */
+
 #include "../include/SistemaMatriculas.h"
 #include <limits>
 
+/**
+ * @brief lee los estudiantes de un fichero y los da de alta
+ * @param sistema el sistema de matriculas
+ * @param fichero ruta del archivo
+ */
 void cargarEstudiantes(SistemaMatriculas& sistema, const string& fichero) {
     ifstream f(fichero);
     if (!f) {
@@ -15,6 +26,11 @@ void cargarEstudiantes(SistemaMatriculas& sistema, const string& fichero) {
     }
 }
 
+/**
+ * @brief lee las asignaturas de un fichero y las mete al sistema
+ * @param sistema el sistema de matriculas
+ * @param fichero ruta del archivo
+ */
 void cargarAsignaturas(SistemaMatriculas& sistema, const string& fichero) {
     ifstream f(fichero);
     if (!f) {
@@ -29,6 +45,11 @@ void cargarAsignaturas(SistemaMatriculas& sistema, const string& fichero) {
     }
 }
 
+/**
+ * @brief lee las matriculas de un fichero separado por tabuladores y matricula a los alumnos
+ * @param sistema el sistema de matriculas
+ * @param fichero ruta del archivo
+ */
 void cargarMatriculas(SistemaMatriculas& sistema, const string& fichero) {
     ifstream f(fichero);
     if (!f) {
@@ -44,6 +65,11 @@ void cargarMatriculas(SistemaMatriculas& sistema, const string& fichero) {
     }
 }
 
+/**
+ * @brief pide un numero por teclado y comprueba que no metan letras ni cosas raras
+ * @param mensaje lo que se imprime antes de leer
+ * @return el entero leido
+ */
 int leerEntero(const string& mensaje) {
     int valor;
     cout << mensaje;                       
@@ -56,6 +82,9 @@ int leerEntero(const string& mensaje) {
     return valor;                         
 }
 
+/**
+ * @brief imprime las opciones del menu por consola
+ */
 void mostrarMenu() {
     cout << "\nSeleccione una opción:" << endl;
     cout << "1. Listar estudiantes" << endl;
@@ -77,15 +106,12 @@ void mostrarMenu() {
     cout << "0. Salir" << endl;
 }
 
-int main() {
-SistemaMatriculas sistema;
-
-
-int opcion;
-
-do {
-    mostrarMenu();
-    opcion = leerEntero("\nElija una opción: ");
+/**
+ * @brief ejecuta lo que toque segun el numero que haya elegido el usuario
+ * @param sistema el sistema de matriculas
+ * @param opcion el numero de opcion del menu
+ */
+void elegirOpcion(SistemaMatriculas& sistema, int opcion) {
 
     switch (opcion) {
         case 1:
@@ -186,6 +212,23 @@ do {
                 cout << "Opción no válida. " << endl;
             break;
     }
+}
+
+/**
+ * @brief funcion principal, arranca el sistema y mantiene el bucle del menu hasta que se pulsa 0
+ * @return 0 cuando acaba
+ */
+int main() {
+SistemaMatriculas sistema;
+
+
+int opcion;
+
+do {
+    mostrarMenu();
+    opcion = leerEntero("\nElija una opción: ");
+    elegirOpcion(sistema, opcion);
+
 } while (opcion != 0);
 
 return 0;
@@ -196,83 +239,4 @@ data/estudiantes.txt
 data/asignaturas.txt
 data/matriculas.txt
 */
-
-/**sistema.listarEstudiantes();
-sistema.listarAsignaturas();
-cout << "--------------------" << endl;
-sistema.listarEstudiantesMatriculados("Estructura de Datos");
-cout << "--------------------" << endl;
-sistema.listarEstudiantesMatriculados("Inteligencia Artificial");
-cout << "--------------------" << endl;
-sistema.listarEstudiantesMatriculados("Programación");
-cout << "--------------------" << endl;
-sistema.listarAsignaturasMatriculadas(1);
-cout << "--------------------" << endl;
-sistema.listarAsignaturasMatriculadas(2);
-cout << "--------------------" << endl;
-sistema.listarAsignaturasMatriculadas(3);
-
-// Datos de prueba
-cout << "--------------------" << endl;
-cout << "probar alta y crear asignatura:" << endl;
-cout << "--------------------" << endl;
-sistema.altaEstudiante(1, "Ana");
-sistema.altaEstudiante(2, "Luis");
-sistema.altaEstudiante(3, "María");
-sistema.crearAsignatura("Estructuras de Datos");
-sistema.crearAsignatura("Metodología");
-
-cout << "--------------------" << endl;
-cout << "probar listados:" << endl;
-cout << "--------------------" << endl;
-sistema.listarEstudiantes();
-sistema.listarAsignaturas();
-
-cout << "--------------------" << endl;
-cout << "probar matricular:" << endl;
-cout << "--------------------" << endl;
-sistema.matricular(1, "Estructuras de Datos");
-sistema.matricular(2, "Estructuras de Datos");
-sistema.matricular(3, "Estructuras de Datos");
-sistema.matricular(3, "Metodología");
-
-cout << "--------------------" << endl;
-cout << "probar listados de matriculacion:" << endl;
-cout << "--------------------" << endl;
-sistema.listarAsignaturasMatriculadas(3);
-sistema.listarEstudiantesMatriculados("Estructuras de Datos");
-
-cout << "--------------------" << endl;
-cout << "probar desmatriculacion:" << endl;
-cout << "--------------------" << endl;
-sistema.listarAsignaturasMatriculadas(3);
-cout << "--------------------" << endl;
-cout << "probar baja estudiante:" << endl;
-cout << "--------------------" << endl;
-sistema.bajaEstudiante(3);
-cout << "--------------------" << endl;
-cout << "probar listar acciones:" << endl;
-cout << "--------------------" << endl;
-sistema.listarAcciones();
-
-cout << "--------------------" << endl;
-cout << "Listado de comprobacion:" << endl;
-cout << "--------------------" << endl;
-sistema.listarEstudiantes();
-cout << "--------------------" << endl;
-cout << "Deshaciendo acción:" << endl;
-cout << "--------------------" << endl;
-sistema.deshacerAccion();
-cout << "--------------------" << endl;
-cout << "Listado de comprobacion:" << endl;
-cout << "--------------------" << endl;
-sistema.listarEstudiantes();
-cout << "--------------------" << endl;
-cout << "Listado de comprobacion:" << endl;
-cout << "--------------------" << endl;
-sistema.listarAsignaturasMatriculadas(3);
-cout << "--------------------" << endl;
-cout << "probar listar acciones:" << endl;
-cout << "--------------------" << endl;
-sistema.listarAcciones();*/
 }
