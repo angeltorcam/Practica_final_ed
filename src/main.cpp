@@ -11,7 +11,7 @@ void cargarEstudiantes(SistemaMatriculas& sistema, const string& fichero) {
     set<Estudiante> estudiantes;
     f >> estudiantes;
     for (const auto& e : estudiantes) {
-        sistema.altaEstudiante(e.getId(), e.getNombre(), true);
+        sistema.altaEstudiante(e.getId(), e.getNombre());
     }
 }
 
@@ -25,7 +25,7 @@ void cargarAsignaturas(SistemaMatriculas& sistema, const string& fichero) {
     set<Asignatura> asignaturas;
     f >> asignaturas;
     for (const auto& a : asignaturas) {
-        sistema.crearAsignatura(a.getNombre(), a.getAforo(), true);
+        sistema.crearAsignatura(a.getNombre(), a.getAforo());
     }
 }
 
@@ -39,7 +39,7 @@ void cargarMatriculas(SistemaMatriculas& sistema, const string& fichero) {
     string id, asignatura;
     while(getline(f, id, '\t') && getline(f, asignatura)) {
         cout << "Matriculando estudiante con ID: " << id << " en asignatura: " << asignatura << endl;
-        try { sistema.matricular(stoi(id), asignatura, true); }
+        try { sistema.matricular(stoi(id), asignatura); }
         catch (const exception&) { cout << "Línea inválida: " << id << endl; }
     }
 }
@@ -76,6 +76,7 @@ void mostrarMenu() {
     cout << "16. Mostrar expediente de un estudiante" << endl;
     cout << "17. Mostrar numero de estudiantes matriculados en una asignatura" << endl;
     cout << "18. Listar estudiantes en lista de espera de una asignatura" << endl;
+    cout << "19. Mostrar estadisticas" << endl;
     cout << "0. Salir" << endl;
 }
 
@@ -84,7 +85,11 @@ SistemaMatriculas sistema;
 
 
 int opcion;
-
+cargarEstudiantes(sistema,"data/estudiantes.txt");
+cargarAsignaturas(sistema,"data/asignaturas.txt");
+cargarMatriculas(sistema,"data/matriculas.txt");
+sistema.altaEstudiante(4,"angel");
+sistema.matricular(4,"Inteligencia Artificial");
 do {
     mostrarMenu();
     opcion = leerEntero("\nElija una opción: ");

@@ -60,6 +60,12 @@ void SistemaMatriculas::bajaEstudiante(int id, bool registrar) {
         for (auto& pair : matriculas) {
             if (pair.second.find(id) != pair.second.end()) {
                 if (!registrar) {
+                    //Si hay alguien que se va a promover se crea su supuesta accion
+                    if(!listaEspera[pair.first].empty()){
+                        int idSiguiente = listaEspera[pair.first].front();
+                        Accionsecundaria accionSecundaria(Accionsecundaria(TipoAccion::PROMOCIONAR, "Estudiante promovido de la lista de espera a matrícula", idSiguiente, estudiantes.at(idSiguiente).getNombre(), pair.first));
+                        accion.anadirAccion(accionSecundaria);
+                    }
                     Accionsecundaria accionSecundaria(TipoAccion::DESMATRICULAR, "Estudiante desmatriculado", id, estudiantes.at(id).getNombre(), pair.first);
                     accion.anadirAccion(accionSecundaria);
                 }
