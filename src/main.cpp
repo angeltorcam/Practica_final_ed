@@ -25,7 +25,7 @@ void cargarAsignaturas(SistemaMatriculas& sistema, const string& fichero) {
     set<Asignatura> asignaturas;
     f >> asignaturas;
     for (const auto& a : asignaturas) {
-        sistema.crearAsignatura(a.getNombre(), true);
+        sistema.crearAsignatura(a.getNombre(), a.getAforo(), true);
     }
 }
 
@@ -74,6 +74,8 @@ void mostrarMenu() {
     cout << "14. Listar acciones realizadas" << endl;
     cout << "15. Deshacer última acción" << endl;
     cout << "16. Mostrar expediente de un estudiante" << endl;
+    cout << "17. Mostrar numero de estudiantes matriculados en una asignatura" << endl;
+    cout << "18. Listar estudiantes en lista de espera de una asignatura" << endl;
     cout << "0. Salir" << endl;
 }
 
@@ -123,7 +125,8 @@ do {
             string nombreAsig;
             cout << "Ingrese el nombre de la asignatura: ";
             getline(cin, nombreAsig);
-            sistema.crearAsignatura(nombreAsig);
+            int aforo = leerEntero("Ingrese el aforo de la asignatura: ");
+            sistema.crearAsignatura(nombreAsig, aforo);
             break;
         }
         case 8: {
@@ -151,22 +154,22 @@ do {
         }
         case 11: {
             string ficheroEstudiantes;
-            cout << "Ingrese el nombre del fichero de estudiantes: ";
-            cin >> ficheroEstudiantes;
+            cout << "Ingrese la ruta del fichero de estudiantes: ";
+            getline(cin, ficheroEstudiantes);
             cargarEstudiantes(sistema, ficheroEstudiantes);
             break;
         }
         case 12: {
             string ficheroAsignaturas;
-            cout << "Ingrese el nombre del fichero de asignaturas: ";
-            cin >> ficheroAsignaturas;
+            cout << "Ingrese la ruta del fichero de asignaturas: ";
+            getline(cin, ficheroAsignaturas);
             cargarAsignaturas(sistema, ficheroAsignaturas);
             break;
         }
         case 13: {
             string ficheroMatriculas;
-            cout << "Ingrese el nombre del fichero de matriculas: ";
-            cin >> ficheroMatriculas;
+            cout << "Ingrese la ruta del fichero de matriculas: ";
+            getline(cin, ficheroMatriculas);
             cargarMatriculas(sistema, ficheroMatriculas);
             break;
         }
@@ -179,6 +182,25 @@ do {
         case 16:{
             int idEst = leerEntero("Ingrese el ID del estudiante: ");
             sistema.mostrarExpediente(idEst);
+            break;
+        }
+        case 17: {
+            string nombreAsig;
+            cout << "Ingrese el nombre de la asignatura: ";
+            getline(cin, nombreAsig);
+            int aforo = sistema.getAforo(nombreAsig);
+            int matriculados = sistema.numeroEstudiantesMatriculados(nombreAsig);
+            if (aforo != 0) {
+                cout << "Número de estudiantes matriculados en la asignatura " << nombreAsig << ": " << matriculados << "/" << aforo << endl;
+            } else {
+                cout << "La asignatura " << nombreAsig << " no existe o no tiene aforo definido." << endl;
+            }
+        }
+        case 18: {
+            string nombreAsignatura;
+            cout << "Ingrese el nombre de la asignatura: ";
+            getline(cin, nombreAsignatura);
+            sistema.listarEstudiantesEnListaEspera(nombreAsignatura);
             break;
         }
         default:

@@ -5,9 +5,10 @@ void Asignatura::mostrar() const {
 }
 
 istream & operator>>(istream & is, set<Asignatura> & asig) {
-    string nombre;
-    while(getline(is, nombre)) {
-        asig.insert(Asignatura(nombre));
+    string nombre, aforoTexto;
+    while(getline(is, nombre, '\t') && getline(is, aforoTexto)) {
+        int aforo = stoi(aforoTexto);
+        asig.insert(Asignatura(nombre, aforo));
     }
     return is;
 }

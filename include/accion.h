@@ -31,13 +31,15 @@ struct Accionsecundaria {
     int id = 0;               ///< Estudiante implicado
     string nombre;            ///< Nombre del estudiante (alta/baja)
     string asignatura;        ///< Asignatura implicada
+    int aforo = 0;             ///< Aforo de la asignatura (para deshacer ELIMINAR_ASIGNATURA)
     public:
-    Accionsecundaria(TipoAccion tipo,string descripcion, int id, const string& nombre="", const string& asignatura="") : tipo(tipo), descripcion(descripcion), id(id), nombre(nombre), asignatura(asignatura) {}
+    Accionsecundaria(TipoAccion tipo,string descripcion, int id, const string& nombre="", const string& asignatura="", int aforo=0) : tipo(tipo), descripcion(descripcion), id(id), nombre(nombre), asignatura(asignatura), aforo(aforo) {}
     TipoAccion getTipoAccion() const { return tipo; }
     string getDescripcion() const { return descripcion; }
     int getId() const { return id; }
     string getNombre() const { return nombre; }
     string getAsignatura() const { return asignatura; }
+    int getAforo() const { return aforo; }
 };
 /**
  * @brief Una acción deshacible. Es "atómica": incluye también las promociones desde
@@ -51,10 +53,11 @@ class Accion {
     int id = 0;               ///< Estudiante implicado
     string nombre;            ///< Nombre del estudiante (alta/baja)
     string asignatura;        ///< Asignatura implicada
+    int aforo = 0;             ///< Aforo de la asignatura (para deshacer ELIMINAR_ASIGNATURA)
     vector<Accionsecundaria> acciones;
     
     public:
-    Accion(TipoAccion tipo,string descripcion, int id, const string& nombre="", const string& asignatura="") ;
+    Accion(TipoAccion tipo,string descripcion, int id, const string& nombre="", const string& asignatura="", int aforo=0) ;
     Accion()=default;
     void anadirAccion(Accionsecundaria accion);
     void mostrar() const;
@@ -64,6 +67,7 @@ class Accion {
     string getNombre() const { return nombre; }
     string getAsignatura() const { return asignatura; }
     vector<Accionsecundaria> getAcciones() const { return acciones; }
+    int getAforo() const { return aforo; }
 };
 
 #endif

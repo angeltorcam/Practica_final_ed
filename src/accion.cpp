@@ -1,7 +1,7 @@
 #include "accion.h"
 
 
-Accion::Accion(TipoAccion tipo,string descripcion, int id, const string& nombre, const string& asignatura) : tipo(tipo), descripcion(descripcion), id(id), nombre(nombre), asignatura(asignatura), acciones() {}
+Accion::Accion(TipoAccion tipo,string descripcion, int id, const string& nombre, const string& asignatura, int aforo) : tipo(tipo), descripcion(descripcion), id(id), nombre(nombre), asignatura(asignatura), aforo(aforo), acciones() {}
 
 void Accion::anadirAccion(Accionsecundaria accion) {
     acciones.push_back(accion);

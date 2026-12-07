@@ -17,6 +17,7 @@
 #include <vector>
 #include <map>
 #include <set>
+#include <deque>
 
 
 
@@ -41,8 +42,10 @@ class SistemaMatriculas {
 
         vector<Accion> historialAcciones; // Historial de acciones para deshacer
 
-        void deshacer(TipoAccion tipoAccion, int id, const string& nombre, const string& asignatura);  
+        void deshacer(TipoAccion tipoAccion, int id, const string& nombre, const string& asignatura, int aforo);  
     public:
+
+        int getAforo(const string& nombreAsignatura);
 
         /* --- Gestión de estudiantes --- */
         void altaEstudiante(int id, const string& nombre,bool registrar=false);
@@ -58,14 +61,17 @@ class SistemaMatriculas {
         void desmatricular(int id, const string& asignatura, bool registrar=false);
 
         void listarEstudiantesMatriculados(const string& nombreAsignatura);
+
         int numeroEstudiantesMatriculados(const string& nombreAsignatura);
-        void listarEstudiantesEnListaEspera(const string& nombreAsignatura);
 
         void listarAsignaturasMatriculadas(int idEstudiante);
 
         void listarEstudiantes();
         void listarAsignaturas();
         void listarAcciones() const ;
+
+        void listarEstudiantesEnListaEspera(const string& nombreAsignatura);
+
         void deshacerAccion();  
         /**
         * @brief Obtiene el expediente de un estudiante.

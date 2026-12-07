@@ -20,18 +20,26 @@ using namespace std;
  class Asignatura {
     private:
         string nombre;
+        int aforo = 0;
     public:
         /**
          * @brief Constructor de la clase Asignatura.
          * @param nombre El nombre de la asignatura.
+         * @param aforo El aforo de la asignatura.
          */
-        Asignatura(const string &nombre) : nombre(nombre) {}
+        Asignatura(const string &nombre, int aforo) : nombre(nombre), aforo(aforo) {}
 
         /**
          * @brief Obtiene el nombre de la asignatura.
          * @return El nombre de la asignatura.
          */
         string getNombre() const { return nombre; }
+
+        /**
+         * @brief Obtiene el aforo de la asignatura.
+         * @return El aforo de la asignatura.
+         */
+        int getAforo() const { return aforo; }
 
         /**
          * @brief Muestra la información de la asignatura en la consola.
