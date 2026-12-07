@@ -23,57 +23,63 @@
 using namespace std;
 
 class SistemaMatriculas {
-private:
-// ID -> Estudiante
-map<int, Estudiante> estudiantes;
+    private:
+        // ID -> Estudiante
+        map<int, Estudiante> estudiantes;
 
-// Asignaturas únicas
-map<string, Asignatura> asignaturas;
+        // Asignaturas únicas
+        map<string, Asignatura> asignaturas;
 
-// Asignatura -> IDs estudiantes
-map<string, set<int>> matriculas;
+        // Asignatura -> IDs estudiantes
+        map<string, set<int>> matriculas;
+
+        // Asignatura -> Aforo
+        map<string, int> aforos;
+
+        // Asignatura -> Lista de espera (IDs estudiantes)
+        map<string, deque<int>> listaEspera;
+
+        vector<Accion> historialAcciones; // Historial de acciones para deshacer
+
+        void deshacer(TipoAccion tipoAccion, int id, const string& nombre, const string& asignatura);  
+    public:
+
+        /* --- Gestión de estudiantes --- */
+        void altaEstudiante(int id, const string& nombre,bool registrar=false);
+        void bajaEstudiante(int id,bool registrar=false);
+
+        /* --- Gestión de asignaturas --- */
+        void crearAsignatura(const string& nombre, int aforo,bool registrar=false);
+
+        void eliminarAsignatura(const string& nombre,bool registrar=false);
+
+        void matricular(int id,const string& asignatura, bool registrar=false);
+
+        void desmatricular(int id, const string& asignatura, bool registrar=false);
+
+        void listarEstudiantesMatriculados(const string& nombreAsignatura);
+        int numeroEstudiantesMatriculados(const string& nombreAsignatura);
+        void listarEstudiantesEnListaEspera(const string& nombreAsignatura);
+
+        void listarAsignaturasMatriculadas(int idEstudiante);
+
+        void listarEstudiantes();
+        void listarAsignaturas();
+        void listarAcciones() const ;
+        void deshacerAccion();  
+        /**
+        * @brief Obtiene el expediente de un estudiante.
+        * @param id El ID del estudiante.
+        * @return Una lista de strings que representa el expediente del estudiante.
+        */
+        list<string> obtenerExpediente(int id) const;  
 
 
-vector<Accion> historialAcciones; // Historial de acciones para deshacer
-
-void deshacer(TipoAccion tipoAccion, int id, const string& nombre, const string& asignatura);  
-public:
-
-/* --- Gestión de estudiantes --- */
-void altaEstudiante(int id, const string& nombre,bool registrar=false);
-void bajaEstudiante(int id,bool registrar=false);
-
-/* --- Gestión de asignaturas --- */
-void crearAsignatura(const string& nombre, bool registrar=false);
-
-void eliminarAsignatura(const string& nombre,bool registrar=false);
-
-void matricular(int id,const string& asignatura, bool registrar=false);
-
-void desmatricular(int id, const string& asignatura, bool registrar=false);
-
-void listarEstudiantesMatriculados(const string& nombreAsignatura);
-
-void listarAsignaturasMatriculadas(int idEstudiante);
-
-void listarEstudiantes();
-void listarAsignaturas();
-void listarAcciones() const ;
-void deshacerAccion();  
-/**
- * @brief Obtiene el expediente de un estudiante.
- * @param id El ID del estudiante.
- * @return Una lista de strings que representa el expediente del estudiante.
- */
-list<string> obtenerExpediente(int id) const;  
-
-
-/**
- * @brief Muestra el expediente de un estudiante.
- * @param id El ID del estudiante.
- */
-void mostrarExpediente(int id) const;
-
+        /**
+        * @brief Muestra el expediente de un estudiante.
+        * @param id El ID del estudiante.
+        */
+        void mostrarExpediente(int id) const;
 };
 
 #endif 

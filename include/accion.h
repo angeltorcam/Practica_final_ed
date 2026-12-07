@@ -21,7 +21,8 @@ enum class TipoAccion {
     ENCOLAR,           ///< Aforo completo: entró en lista de espera
     DESMATRICULAR,
     SALIR_ESPERA,      ///< Se desmatriculó estando en lista de espera
-    CALIFICAR
+    CALIFICAR,
+    PROMOCIONAR
 };
 struct Accionsecundaria {
     private:

@@ -70,7 +70,7 @@ void SistemaMatriculas::bajaEstudiante(int id, bool registrar) {
 }
 
 /* --- Gestión de asignaturas --- */
-void SistemaMatriculas::crearAsignatura(const string& nombre, bool registrar) {
+void SistemaMatriculas::crearAsignatura(const string& nombre, int aforo, bool registrar) {
     if (!obtenerClaveReal(asignaturas, nombre).empty()) {
         cout << "Error: La asignatura ya existe." << endl;
         return;
@@ -82,6 +82,13 @@ void SistemaMatriculas::crearAsignatura(const string& nombre, bool registrar) {
         cout << "Error: La asignatura ya existe." << endl;
     } else {
         matriculas[nombre] = set<int>();
+        if (aforo < 0) {
+            cout << "Error: El aforo no puede ser negativo. Se establecerá a 0." << endl;
+            aforos[nombre] = 0;
+        } else {
+            aforos[nombre] = aforo;
+        }
+        listaEspera[nombre] = deque<int>();
         if (!registrar) {
             Accion accion(TipoAccion::CREAR_ASIGNATURA, "Asignatura creada", -1, "", nombre);
             historialAcciones.push_back(accion);
@@ -120,16 +127,37 @@ void SistemaMatriculas::matricular(int id, const string& asignatura, bool regist
 
     string claveReal = obtenerClaveReal(asignaturas, asignatura);
     if (!claveReal.empty()) {
-        bool insertado = matriculas[claveReal].insert(id).second;
-        if (insertado) {
-            if (!registrar) {
-                Accion accion(TipoAccion::MATRICULAR, "Estudiante matriculado", id, itEst->second.getNombre(), claveReal);
-                historialAcciones.push_back(accion);
+
+        if (matriculas[claveReal].count(id) > 0) {
+            cout << "El estudiante ya está matriculado en esta asignatura." << endl;
+            return;
+        }
+
+        if (matriculas[claveReal].size() >= aforos[claveReal]) {
+            cout << "La asignatura está llena. El estudiante será añadido a la lista de espera. " << endl;
+            auto& colaEspera = listaEspera[claveReal];
+            if (find(colaEspera.begin(), colaEspera.end(), id) == colaEspera.end()) {
+                listaEspera[claveReal].push_back(id);
+                if (!registrar) {
+                    Accion accion(TipoAccion::ENCOLAR, "Estudiante añadido a la lista de espera", id, itEst->second.getNombre(), claveReal);
+                    historialAcciones.push_back(accion);
+                }
+            } else {
+                cout << "El estudiante ya está en la lista de espera." << endl;
             }
-            itEst->second.registrarAsignatura(claveReal);
-            cout << "Estudiante matriculado correctamente" << endl;
+
         } else {
-            cout << "Error al matricular al estudiante (ya matriculado)" << endl;
+            bool insertado = matriculas[claveReal].insert(id).second;
+            if (insertado) {
+                if (!registrar) {
+                    Accion accion(TipoAccion::MATRICULAR, "Estudiante matriculado", id, itEst->second.getNombre(), claveReal);
+                    historialAcciones.push_back(accion);
+                }
+                itEst->second.registrarAsignatura(claveReal);
+                cout << "Estudiante matriculado correctamente" << endl;
+            } else {
+                cout << "Error al matricular al estudiante (ya matriculado)" << endl;
+            }
         }
     } else {
         cout << "La asignatura no existe" << endl;
@@ -144,19 +172,46 @@ void SistemaMatriculas::desmatricular(int id, const string& asignatura, bool reg
     }
 
     string claveReal = obtenerClaveReal(asignaturas, asignatura);
-    if (!claveReal.empty() && matriculas.find(claveReal) != matriculas.end()) {
+    if (claveReal.empty()) {
+        cout << "La asignatura no existe" << endl;
+        return;
+    }
+
+    // Quitar de la lista de espera si está allí
+    auto& colaEspera = listaEspera[claveReal];
+    auto itCola = find(colaEspera.begin(), colaEspera.end(), id);
+    if (itCola != colaEspera.end()) {
+        colaEspera.erase(itCola);
+        if (!registrar) {
+            Accion accion(TipoAccion::SALIR_ESPERA, "Estudiante eliminado de la lista de espera", id, itEst->second.getNombre(), claveReal);
+            historialAcciones.push_back(accion);
+        }
+        cout << "Estudiante eliminado de la lista de espera correctamente" << endl;
+        return;
+    }
+
+    // Quitar de la matrícula si está matriculado
+    if (matriculas.find(claveReal) != matriculas.end()) {
         int borrado = matriculas[claveReal].erase(id);
         if (borrado > 0) {
+            Accion accion(TipoAccion::DESMATRICULAR, "Estudiante desmatriculado", id, itEst->second.getNombre(), claveReal);
+            cout << "Estudiante desmatriculado correctamente" << endl;
+
+            if (!colaEspera.empty()) {
+                int idSiguiente = colaEspera.front();
+                colaEspera.pop_front();
+                matriculas[claveReal].insert(idSiguiente);
+                accion.anadirAccion(Accionsecundaria(TipoAccion::PROMOCIONAR, "Estudiante promovido de la lista de espera a matrícula", idSiguiente, estudiantes.at(idSiguiente).getNombre(), claveReal));
+                cout << "Estudiante con ID " << idSiguiente << " promovido de la lista de espera a matrícula." << endl;
+            }
             if (!registrar) {
-                Accion accion(TipoAccion::DESMATRICULAR, "Estudiante desmatriculado", id, itEst->second.getNombre(), claveReal);
                 historialAcciones.push_back(accion);
             }
-            cout << "Estudiante desmatriculado correctamente" << endl;
         } else {
-            cout << "Error al desmatricular al estudiante" << endl;
+            cout << "El estudiante no está matriculado en esa asignatura" << endl;
         }
     } else {
-        cout << "La asignatura no existe" << endl;
+        cout << "La asignatura no tiene estudiantes matriculados" << endl;
     }
 }
 
@@ -170,6 +225,17 @@ void SistemaMatriculas::listarEstudiantesMatriculados(const string& nombreAsigna
     } else {
         cout << "No se ha encontrado la asignatura" << endl;
     }
+}
+
+int SistemaMatriculas::numeroEstudiantesMatriculados(const string& nombreAsignatura) {
+    string claveReal = obtenerClaveReal(asignaturas, nombreAsignatura);
+    int numeroEstudiantes = 0;
+    if (!claveReal.empty() && matriculas.find(claveReal) != matriculas.end()) {
+        numeroEstudiantes = matriculas.at(claveReal).size();
+    } else {
+        return -1;
+    }
+    return numeroEstudiantes;
 }
 
 void SistemaMatriculas::listarAsignaturasMatriculadas(int idEstudiante) {
@@ -229,18 +295,30 @@ void SistemaMatriculas::deshacer(TipoAccion tipoAccion, int id, const string& no
             cout << "Deshaciendo matrícula" << endl;
             desmatricular(id, asignatura, true);
             break;
-        case TipoAccion::ENCOLAR:
-            cout << "ENCOLAR" << endl;
+        case TipoAccion::ENCOLAR: {
+            cout << "Sacando de la lista de espera" << endl;
+            auto& colaEspera = listaEspera[asignatura];
+            auto itCola = find(colaEspera.begin(), colaEspera.end(), id);
+            if (itCola != colaEspera.end()) {
+                colaEspera.erase(itCola);
+            }
             break;
+        }
         case TipoAccion::DESMATRICULAR:
             cout << "Matriculando" << endl;
             matricular(id, asignatura, true);
             break;
         case TipoAccion::SALIR_ESPERA:
-            cout << "SALIR_ESPERA" << endl;
+            cout << "Entrando en la lista de espera" << endl;
+            listaEspera[asignatura].push_back(id);
             break;
         case TipoAccion::CALIFICAR:
             cout << "CALIFICAR" << endl;
+            break;
+        case TipoAccion::PROMOCIONAR:
+            cout << "PROMOCIONAR" << endl;
+            matriculas[asignatura].erase(id);
+            listaEspera[asignatura].push_front(id);
             break;
     }
 }
