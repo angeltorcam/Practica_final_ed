@@ -142,7 +142,7 @@ void SistemaMatriculas::eliminarAsignatura(const string& nombre, bool registrar)
     string claveReal = obtenerClaveReal(asignaturas, nombre);
     if (!claveReal.empty()) {
         if (!registrar) {
-            Accion accion(TipoAccion::ELIMINAR_ASIGNATURA, "Asignatura eliminada", -1, "", claveReal);
+            Accion accion(TipoAccion::ELIMINAR_ASIGNATURA, "Asignatura eliminada", -1, "", claveReal, aforos.at(claveReal));
             for (int id : matriculas[claveReal]) {
                 if (estudiantes.find(id) != estudiantes.end()) {
                     Accionsecundaria accionSecundaria(TipoAccion::DESMATRICULAR, "Estudiante desmatriculado", id, estudiantes.at(id).getNombre(), claveReal, aforos.at(claveReal));

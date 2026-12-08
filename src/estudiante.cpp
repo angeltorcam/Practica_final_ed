@@ -7,6 +7,9 @@ void Estudiante::mostrar() const {
 istream & operator>>(istream & is, set<Estudiante> & est) {
     string id, nombre;
     while (getline(is, id, '\t') && getline(is, nombre)) {
+        if (!nombre.empty() && nombre.back() == '\r') {
+            nombre.pop_back();
+        }
         try {
             int id_int = stoi(id);
             est.insert(Estudiante(id_int, nombre));

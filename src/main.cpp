@@ -120,8 +120,6 @@ int opcion;
 cargarEstudiantes(sistema,"data/estudiantes.txt");
 cargarAsignaturas(sistema,"data/asignaturas.txt");
 cargarMatriculas(sistema,"data/matriculas.txt");
-sistema.altaEstudiante(4,"angel");
-sistema.matricular(4,"Inteligencia Artificial");
 do {
     mostrarMenu();
     opcion = leerEntero("\nElija una opción: ");

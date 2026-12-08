@@ -7,8 +7,13 @@ void Asignatura::mostrar() const {
 istream & operator>>(istream & is, set<Asignatura> & asig) {
     string nombre, aforoTexto;
     while(getline(is, nombre, '\t') && getline(is, aforoTexto)) {
-        int aforo = stoi(aforoTexto);
-        asig.insert(Asignatura(nombre, aforo));
+        if (!nombre.empty() && nombre.back() == '\r') nombre.pop_back();
+        try {
+            int aforo = stoi(aforoTexto);
+            asig.insert(Asignatura(nombre, aforo));
+        } catch (const std::exception& e) {
+            cout << "Linea invalida (aforo no numerico) " << endl;
+        }
     }
     return is;
 }
