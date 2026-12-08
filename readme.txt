@@ -8,9 +8,10 @@ USO DE LLM(Víctor):
     -Para resolver de un tiron todos los fallos sintacticos del readme
 
 USO DE LLM(Ángel)
-    -Yo me he encargado de la clase sistemaMatriculas y de la clase acciones así como parte de la documentación y depurar y arreglar algunos fallos.
-    -He usado IA para algunas funciones como obtenerClaveReal y de ayuda para otras pero no para hacer funciones completas, también la he usado para la documentación, el análisis de eficiencia y rematar el make.
-    -He de aclarar que la clase sistemaMatriculas no la he hecho yo entera; si había algún método o atributo que mis compañeros han tenido que implementar para el desarrollo de su parte en estos archivos lo han hecho ellos.
+    -He usado IA para algunas funciones como obtenerClaveReal, ya que ocurria un bug al cargar un fichero de sistema matriculas, que en los dicheros de texto se añaden /r o espacios entonces eso habia que eliminarlo para que encontrase bien las claves. Ademas era necesario para verificar que no se creasen dos aasignaturas con las mismas palabras pero con distintas mayusculas.
+    -Tambien la he de ayuda para otras pero no para hacer funciones completas
+    -Por ultimo la he usado para la documentación, el análisis de eficiencia y rematar el make
+
 
 USO DE LMM(Nerea):
     -Principalmente lo he usado para dudas, pero sin pedir que me resuelva nada.
@@ -25,6 +26,13 @@ Justificación(Víctor):
     -He usado en cualquier método que lo requiera las estructuras STL, como por ejemplo en la clase estudiante en el método del expediente para evitar dependencias circulares con la clase Asignatura.
     -En mi caso, como referencias para encontrar solución a los fallos que he ido encontrando puedo poner las diapositivas y el material de la asignatura en prado, el uso de LLM, en específico Antigravity y Gemini, y la ayuda entre compañeros para conceptos que no entendía
 
+Justificación(Angel)
+    -Respecto al uso de map y set en la clase sistemaMatriculas, crei que era conveniente cambiar el set de asignaturas por un map por que me convenia tener las instacias guardadas y asociadas a su nombre. En el map de matriculas era conveniente tener un set con los ids de estudiantes para evitar los duplicados.
+    -En la clase Accion sabia que de alguna manera tenia que tener un registro de las acciones consecuentes que podia llevar realizar una accion, por eso implemente un struc de accioSecundaria, asi podria llevar un recuento de las acciones en una misma accion. Al principio pense en implementar una pila que habria sido eficiente, pero claro, queria tener un metodo que me permitiese listar las acciones entonces necesitaba recorrerlo en orden cronologico con una stack me habrian salido en orden descendente. Si que es verdad que yo creo que un fallo de mi logica viene en el metodo deshacerAccion ya que este se ejecutara de una forma u otra paraa un caso en especifico que es el DESMATRICULAR, pero sinceramente no se me ocurrio otra forma, tal vez con un metodo llamado encolar podria haberlo solucionado, pero esa parte correspondia a mi compañera que opto por la otra opcion.
+    -En sistemaMatriculas en algunos casos se llama a los metodos con la variable registar activa y se simula lo que podria conllevar dentro del metodo.
+
+
+
 Auditoría de Bugs(Todos):
     -Ahora mismo con la versión final del proyecto no hemos descubierto ningún bug, pero sí podemos asegurar la inexistencia de bugs críticos que interrumpan el correcto funcionamiento del proyecto,
         ya que hemos dedicado tiempo a ejecutarlo con órdenes sin sentido y que lo podrían hacer mal funcionar para así poder cambiar cualquier cosa que fallara antes de tenerlo finalizado.
@@ -38,3 +46,7 @@ Autoría(Todos):
         -Yo he realizado la parte de aforo de las asignaturas, donde los estudiantes entran en lista de espera si ésta está llena.
         -La parte del main también, aunque mis compañeros han ido añadiendo sus partes o mejorando algo que ya había puesto.
         -Parte de la documentación.
+    -Angel  
+        -Me he encargado de la clase sistemaMatriculas casi en su totalidad, es decir, todo lo obligatorio y la parte de accciones.
+        -Ademas he implemntado la clase de Acciones, algunos retoques en ficheros como main, (como por ejemplo el get del final, entre otras) y la depuracion de algunos bugs.
+        -Parte de la documentacion y ajustar el main.
