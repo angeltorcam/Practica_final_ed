@@ -1,3 +1,10 @@
-Estructura de Datos	30
-Programación	5
+Estructura de Datos	3
+Programacion	3
 Inteligencia Artificial	3
+Sistemas Operativos	4
+Bases de Datos	4
+Redes de Computadores	3
+Algoritmica	3
+Ingenieria del Software	5
+Estructura de Computadores	4
+Seguridad Informatica	3

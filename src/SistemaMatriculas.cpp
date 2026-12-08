@@ -103,6 +103,7 @@ void SistemaMatriculas::bajaEstudiante(int id, bool registrar) {
             historialAcciones.push_back(accion);
         }
         cout << "Estudiante dado de baja correctamente." << endl;
+        asignaturasPorAlumno.erase(id);
         estudiantes.erase(id);
     } else {
         cout << "Error: El estudiante no existe." << endl;
@@ -111,6 +112,11 @@ void SistemaMatriculas::bajaEstudiante(int id, bool registrar) {
 
 /* --- Gestión de asignaturas --- */
 void SistemaMatriculas::crearAsignatura(const string& nombre, int aforo, bool registrar) {
+    if (aforo <= 0) {
+        cout << "Error: El aforo no puede ser negativo." << endl;
+        return;
+    }
+   
     if (!obtenerClaveReal(asignaturas, nombre).empty()) {
         cout << "Error: La asignatura ya existe." << endl;
         return;
@@ -122,10 +128,6 @@ void SistemaMatriculas::crearAsignatura(const string& nombre, int aforo, bool re
         cout << "Error: La asignatura ya existe." << endl;
     } else {
         matriculas[nombre] = set<int>();
-        if (aforo <= 0) {
-            cout << "Error: El aforo no puede ser negativo." << endl;
-            return;
-        }
         aforos[nombre] = aforo;
         listaEspera[nombre] = deque<int>();
         if (!registrar) {
@@ -148,6 +150,9 @@ void SistemaMatriculas::eliminarAsignatura(const string& nombre, bool registrar)
                 }
             }
             historialAcciones.push_back(accion);
+        }
+        for (int id : matriculas[claveReal]) {
+            asignaturasPorAlumno[id]--;
         }
         matriculas.erase(claveReal);
         asignaturas.erase(claveReal);
@@ -244,6 +249,8 @@ void SistemaMatriculas::desmatricular(int id, const string& asignatura, bool reg
                 int idSiguiente = colaEspera.front();
                 colaEspera.pop_front();
                 matriculas[claveReal].insert(idSiguiente);
+                asignaturasPorAlumno[idSiguiente]++;
+                estudiantes.at(idSiguiente).registrarAsignatura(claveReal);
                 accion.anadirAccion(Accionsecundaria(TipoAccion::PROMOCIONAR, "Estudiante promovido de la lista de espera a matrícula", idSiguiente, estudiantes.at(idSiguiente).getNombre(), claveReal));
                 cout << "Estudiante con ID " << idSiguiente << " promovido de la lista de espera a matrícula." << endl;
             }
@@ -388,7 +395,9 @@ void SistemaMatriculas::deshacer(TipoAccion tipoAccion, int id, const string& no
             break;
         case TipoAccion::PROMOCIONAR:
             cout << "Volviendo a la lista de espera" << endl;
-            matriculas[asignatura].erase(id);
+            if (matriculas[asignatura].erase(id) > 0) {
+                asignaturasPorAlumno[id]--;
+            }
             listaEspera[asignatura].push_front(id);
             break;
     }
@@ -475,6 +484,11 @@ void SistemaMatriculas::mostrarEstadisticas() const {
         }
     }
     cout << "Estudiante con más asignaturas matriculadas: " << estPop << " (" << maxAlumnos << " asignaturas)" << endl;
-    double media = estudiantes.empty() ? 0.0 : ((double)(asignaturasPorAlumno.size()) / estudiantes.size());
+
+    int totalMatriculas = 0;
+    for ( const auto& pair : asignaturasPorAlumno) {
+        totalMatriculas += pair.second;
+    }   
+    double media = estudiantes.empty() ? 0.0 : ((double) totalMatriculas / estudiantes.size());
     cout << "Media de asignaturas matriculadas por estudiante: " << media << endl;
 }

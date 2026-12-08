@@ -4,6 +4,7 @@ USO DE LLM(Victor):
     -Para el uso del unordenered map y de la logica de mostrar estadisticas, y en el getNumeroAsignaturasMatriculadas para entender por que era asignaturasPorAlumnno.find y no estudiantes.find
     -Para optimizar al maximo las partes del proyecto que he desempeñado
     -Para resolver problemas al compilar, ya sean fallos leves de sintaxis como escribir secodn en vez de second o fallos mas graves de problemas con el tipo de algunos return
+    -Para ayudarme a hacer las pruebas y hacer los data.txt
 
 USO DE LLM(Angel)
     -Yo me encargado de la clase sistemaMatriculas y de la clase acciones a si como parte de la documentacion y depurar y arreglar algunos fallos.
