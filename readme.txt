@@ -5,7 +5,7 @@ USO DE LLM(Víctor):
     -Para optimizar al máximo las partes del proyecto que he desempeñado
     -Para resolver problemas al compilar, ya sean fallos leves de sintaxis como escribir secodn en vez de second o fallos más graves de problemas con el tipo de algunos return
     -Para ayudarme a hacer las pruebas y hacer los data.txt
-    -Para resvoler de un tiron todos los fallos sintacticos del readme
+    -Para resolver de un tiron todos los fallos sintacticos del readme
 
 USO DE LLM(Ángel)
     -Yo me he encargado de la clase sistemaMatriculas y de la clase acciones así como parte de la documentación y depurar y arreglar algunos fallos.

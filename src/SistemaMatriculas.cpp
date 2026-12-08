@@ -464,7 +464,7 @@ void SistemaMatriculas::mostrarEstadisticas() const {
     
     string asigPop = "ninguna";
     int maxMatriculados = 0;
-    int maxAlumnos = -1;
+    int maxAlumnos = 0;
     for (const auto& pair : matriculas) {
         int numMatriculados = pair.second.size();
         if (numMatriculados > maxMatriculados) {
