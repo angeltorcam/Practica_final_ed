@@ -24,23 +24,64 @@ enum class TipoAccion {
     CALIFICAR,
     PROMOCIONAR
 };
+
+/**
+ * @brief Una acción secundaria deshacible. Es parte de una acción principal,
+ *        y representa la consecuencia de la acción principal (p.ej. un estudiante promovido de la lista de espera a matrícula).
+ */
 struct Accionsecundaria {
+
     private:
-    TipoAccion tipo;
-    string descripcion;
-    int id = 0;               ///< Estudiante implicado
-    string nombre;            ///< Nombre del estudiante (alta/baja)
-    string asignatura;        ///< Asignatura implicada
-    int aforo = 0;             ///< Aforo de la asignatura (para deshacer ELIMINAR_ASIGNATURA)
+        TipoAccion tipo;
+        string descripcion;
+        int id = 0;               ///< Estudiante implicado
+        string nombre;            ///< Nombre del estudiante (alta/baja)
+        string asignatura;        ///< Asignatura implicada
+        int aforo = 0;             ///< Aforo de la asignatura (para deshacer ELIMINAR_ASIGNATURA)
+
     public:
-    Accionsecundaria(TipoAccion tipo,string descripcion, int id, const string& nombre="", const string& asignatura="", int aforo=0) : tipo(tipo), descripcion(descripcion), id(id), nombre(nombre), asignatura(asignatura), aforo(aforo) {}
-    TipoAccion getTipoAccion() const { return tipo; }
-    string getDescripcion() const { return descripcion; }
-    int getId() const { return id; }
-    string getNombre() const { return nombre; }
-    string getAsignatura() const { return asignatura; }
-    int getAforo() const { return aforo; }
+        /**
+         * @brief Constructor de la acción secundaria.
+         * @param tipo El tipo de acción.
+         * @param descripcion La descripción de la acción.
+         * @param id El ID del estudiante.
+         * @param nombre El nombre del estudiante.
+         * @param asignatura La asignatura implicada.
+         * @param aforo El aforo de la asignatura.
+         */
+        Accionsecundaria(TipoAccion tipo,string descripcion, int id, const string& nombre="", const string& asignatura="", int aforo=0) : tipo(tipo), descripcion(descripcion), id(id), nombre(nombre), asignatura(asignatura), aforo(aforo) {}
+        /**
+         * @brief Obtiene el tipo de acción.
+         * @return El tipo de acción.
+         */
+        TipoAccion getTipoAccion() const { return tipo; }
+        /**
+         * @brief Obtiene la descripción de la acción.
+         * @return La descripción de la acción.
+         */
+        string getDescripcion() const { return descripcion; }
+        /**
+         * @brief Obtiene el ID del estudiante.
+         * @return El ID del estudiante.
+         */
+        int getId() const { return id; }
+        /**
+         * @brief Obtiene el nombre del estudiante.
+         * @return El nombre del estudiante.
+         */
+        string getNombre() const { return nombre; }
+        /**
+         * @brief Obtiene el nombre de la asignatura.
+         * @return El nombre de la asignatura.
+         */
+        string getAsignatura() const { return asignatura; }
+        /**
+         * @brief Obtiene el aforo de la asignatura.
+         * @return El aforo de la asignatura.
+         */
+        int getAforo() const { return aforo; }
 };
+
 /**
  * @brief Una acción deshacible. Es "atómica": incluye también las promociones desde
  *        la lista de espera que provocó (p.ej. al liberar plaza), para que deshacer
@@ -48,26 +89,73 @@ struct Accionsecundaria {
  */
 class Accion {
     private:
-    TipoAccion tipo;
-    string descripcion;
-    int id = 0;               ///< Estudiante implicado
-    string nombre;            ///< Nombre del estudiante (alta/baja)
-    string asignatura;        ///< Asignatura implicada
-    int aforo = 0;             ///< Aforo de la asignatura (para deshacer ELIMINAR_ASIGNATURA)
-    vector<Accionsecundaria> acciones;
+        TipoAccion tipo;
+        string descripcion;
+        int id = 0;               ///< Estudiante implicado
+        string nombre;            ///< Nombre del estudiante (alta/baja)
+        string asignatura;        ///< Asignatura implicada
+        int aforo = 0;             ///< Aforo de la asignatura (para deshacer ELIMINAR_ASIGNATURA)
+        vector<Accionsecundaria> acciones;
     
     public:
-    Accion(TipoAccion tipo,string descripcion, int id, const string& nombre="", const string& asignatura="", int aforo=0) ;
-    Accion()=default;
-    void anadirAccion(Accionsecundaria accion);
-    void mostrar() const;
-    TipoAccion getTipoAccion() const { return tipo; }
-    string getDescripcion() const { return descripcion; }
-    int getId() { return id; }
-    string getNombre() const { return nombre; }
-    string getAsignatura() const { return asignatura; }
-    vector<Accionsecundaria> getAcciones() const { return acciones; }
-    int getAforo() const { return aforo; }
+        /**
+         * @brief Constructor de la clase Accion.
+         * @param tipo El tipo de acción.
+         * @param descripcion La descripción de la acción.
+         * @param id El ID del estudiante.
+         * @param nombre El nombre del estudiante.
+         * @param asignatura La asignatura implicada.
+         * @param aforo El aforo de la asignatura.
+         */
+        Accion(TipoAccion tipo,string descripcion, int id, const string& nombre="", const string& asignatura="", int aforo=0);
+        /**
+         * @brief Constructor por defecto de la clase Accion.
+         */
+        Accion()=default;
+        /**
+         * @brief Añade una acción secundaria.
+         * @param accion La acción secundaria a añadir.
+         */
+        void anadirAccion(Accionsecundaria accion);
+        /**
+         * @brief Muestra la información de la acción.
+         */
+        void mostrar() const;
+        /**
+         * @brief Obtiene el tipo de acción.
+         * @return El tipo de acción.
+         */
+        TipoAccion getTipoAccion() const { return tipo; }
+        /**
+         * @brief Obtiene la descripción de la acción.
+         * @return La descripción de la acción.
+         */
+        string getDescripcion() const { return descripcion; }
+        /**
+         * @brief Obtiene el ID del estudiante.
+         * @return El ID del estudiante.
+         */
+        int getId() const { return id; }
+        /**
+         * @brief Obtiene el nombre del estudiante.
+         * @return El nombre del estudiante.
+         */
+        string getNombre() const { return nombre; }
+        /**
+         * @brief Obtiene el nombre de la asignatura.
+         * @return El nombre de la asignatura.
+         */
+        string getAsignatura() const { return asignatura; }
+        /**
+         * @brief Obtiene las acciones secundarias.
+         * @return Las acciones secundarias.
+         */
+        vector<Accionsecundaria> getAcciones() const { return acciones; }
+        /**
+         * @brief Obtiene el aforo de la asignatura.
+         * @return El aforo de la asignatura.
+         */
+        int getAforo() const { return aforo; }
 };
 
 #endif

@@ -33,7 +33,7 @@ int SistemaMatriculas::getAforo(const string& nombreAsignatura) {
     if (!claveReal.empty()) {
         return aforos.at(claveReal);
     }
-    return -1; // Asignatura no encontrada
+    return 0; // Asignatura no encontrada
 }
 
 void SistemaMatriculas::altaEstudiante(int id, const string& nombre, bool registrar) {
