@@ -113,7 +113,7 @@ No se ha encontrado al estudiante
 
 Pulsa Enter para continuar...
 ## 6. Datos fantasma e integridad de ordenación (Obligatorio)
-- **Acción:** Consultar expediente del ID `9999`, matricular en `"Inventada"`, y listar los 200 estudiantes y las 10 asignaturas.
+- **Acción:** Consultar expediente del ID `9999`, matricular en `"Inventada"`, y listar los 200 estudiantes y las 11 asignaturas.
 - **Resultado esperado:** Mensajes de error controlados sin fallos de memoria (*Segmentation Fault*) y listados mostrados estrictamente ordenados.
 - **Salida obtenida:**
 Elija una opción: 4
