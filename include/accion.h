@@ -26,39 +26,60 @@ enum class TipoAccion {
 };
 
 /**
- * @brief guarda una accion secundaria que pasa por culpa de otra (como desmatricular al dar de baja o promocionar desde espera)
+ * @brief Una acción secundaria deshacible. Es parte de una acción principal,
+ *        y representa la consecuencia de la acción principal (p.ej. un estudiante promovido de la lista de espera a matrícula).
  */
 struct Accionsecundaria {
+
     private:
-    TipoAccion tipo;
-    string descripcion;
-    int id = 0;               ///< Estudiante implicado
-    string nombre;            ///< Nombre del estudiante (alta/baja)
-    string asignatura;        ///< Asignatura implicada
-    int aforo = 0;             ///< Aforo de la asignatura (para deshacer ELIMINAR_ASIGNATURA)
+        TipoAccion tipo;
+        string descripcion;
+        int id = 0;               ///< Estudiante implicado
+        string nombre;            ///< Nombre del estudiante (alta/baja)
+        string asignatura;        ///< Asignatura implicada
+        int aforo = 0;             ///< Aforo de la asignatura (para deshacer ELIMINAR_ASIGNATURA)
+
     public:
-    /**
-     * @brief constructor de accion secundaria
-     * @param tipo tipo de accion
-     * @param descripcion texto explicando que paso
-     * @param id id del alumno
-     * @param nombre nombre del alumno si hace falta
-     * @param asignatura nombre de la asignatura si hace falta
-     * @param aforo aforo que tenia la asignatura por si hay que restaurarla
-     */
-    Accionsecundaria(TipoAccion tipo,string descripcion, int id, const string& nombre="", const string& asignatura="", int aforo=0) : tipo(tipo), descripcion(descripcion), id(id), nombre(nombre), asignatura(asignatura), aforo(aforo) {}
-    /** @brief devuelve el tipo de accion @return el tipo */
-    TipoAccion getTipoAccion() const { return tipo; }
-    /** @brief devuelve la descripcion @return string con la descripcion */
-    string getDescripcion() const { return descripcion; }
-    /** @brief devuelve el id del estudiante @return id */
-    int getId() const { return id; }
-    /** @brief devuelve el nombre @return nombre del alumno */
-    string getNombre() const { return nombre; }
-    /** @brief devuelve la asignatura @return nombre de la asignatura */
-    string getAsignatura() const { return asignatura; }
-    /** @brief devuelve el aforo guardado @return entero con el aforo */
-    int getAforo() const { return aforo; }
+        /**
+         * @brief Constructor de la acción secundaria.
+         * @param tipo El tipo de acción.
+         * @param descripcion La descripción de la acción.
+         * @param id El ID del estudiante.
+         * @param nombre El nombre del estudiante.
+         * @param asignatura La asignatura implicada.
+         * @param aforo El aforo de la asignatura.
+         */
+        Accionsecundaria(TipoAccion tipo,string descripcion, int id, const string& nombre="", const string& asignatura="", int aforo=0) : tipo(tipo), descripcion(descripcion), id(id), nombre(nombre), asignatura(asignatura), aforo(aforo) {}
+        /**
+         * @brief Obtiene el tipo de acción.
+         * @return El tipo de acción.
+         */
+        TipoAccion getTipoAccion() const { return tipo; }
+        /**
+         * @brief Obtiene la descripción de la acción.
+         * @return La descripción de la acción.
+         */
+        string getDescripcion() const { return descripcion; }
+        /**
+         * @brief Obtiene el ID del estudiante.
+         * @return El ID del estudiante.
+         */
+        int getId() const { return id; }
+        /**
+         * @brief Obtiene el nombre del estudiante.
+         * @return El nombre del estudiante.
+         */
+        string getNombre() const { return nombre; }
+        /**
+         * @brief Obtiene el nombre de la asignatura.
+         * @return El nombre de la asignatura.
+         */
+        string getAsignatura() const { return asignatura; }
+        /**
+         * @brief Obtiene el aforo de la asignatura.
+         * @return El aforo de la asignatura.
+         */
+        int getAforo() const { return aforo; }
 };
 
 /**
@@ -68,48 +89,73 @@ struct Accionsecundaria {
  */
 class Accion {
     private:
-    TipoAccion tipo;
-    string descripcion;
-    int id = 0;               ///< Estudiante implicado
-    string nombre;            ///< Nombre del estudiante (alta/baja)
-    string asignatura;        ///< Asignatura implicada
-    int aforo = 0;             ///< Aforo de la asignatura (para deshacer ELIMINAR_ASIGNATURA)
-    vector<Accionsecundaria> acciones;
+        TipoAccion tipo;
+        string descripcion;
+        int id = 0;               ///< Estudiante implicado
+        string nombre;            ///< Nombre del estudiante (alta/baja)
+        string asignatura;        ///< Asignatura implicada
+        int aforo = 0;             ///< Aforo de la asignatura (para deshacer ELIMINAR_ASIGNATURA)
+        vector<Accionsecundaria> acciones;
     
     public:
-    /**
-     * @brief constructor de la clase accion
-     * @param tipo que tipo de accion se hizo
-     * @param descripcion descripcion de lo que hace
-     * @param id id del estudiante implicado
-     * @param nombre nombre del estudiante
-     * @param asignatura nombre de la asignatura
-     * @param aforo aforo de la asignatura
-     */
-    Accion(TipoAccion tipo,string descripcion, int id, const string& nombre="", const string& asignatura="", int aforo=0) ;
-    /** @brief constructor por defecto */
-    Accion()=default;
-    /**
-     * @brief mete una accion secundaria al vector de acciones
-     * @param accion la accion secundaria a guardar
-     */
-    void anadirAccion(Accionsecundaria accion);
-    /** @brief imprime por pantalla los datos de la accion */
-    void mostrar() const;
-    /** @brief devuelve el tipo de accion @return tipo */
-    TipoAccion getTipoAccion() const { return tipo; }
-    /** @brief devuelve la descripcion @return descripcion */
-    string getDescripcion() const { return descripcion; }
-    /** @brief devuelve el id @return id del alumno */
-    int getId() const { return id; }
-    /** @brief devuelve el nombre @return nombre */
-    string getNombre() const { return nombre; }
-    /** @brief devuelve la asignatura @return asignatura */
-    string getAsignatura() const { return asignatura; }
-    /** @brief devuelve todas las acciones secundarias @return vector con las acciones */
-    vector<Accionsecundaria> getAcciones() const { return acciones; }
-    /** @brief devuelve el aforo guardado @return entero con el aforo */
-    int getAforo() const { return aforo; }
+        /**
+         * @brief Constructor de la clase Accion.
+         * @param tipo El tipo de acción.
+         * @param descripcion La descripción de la acción.
+         * @param id El ID del estudiante.
+         * @param nombre El nombre del estudiante.
+         * @param asignatura La asignatura implicada.
+         * @param aforo El aforo de la asignatura.
+         */
+        Accion(TipoAccion tipo,string descripcion, int id, const string& nombre="", const string& asignatura="", int aforo=0);
+        /**
+         * @brief Constructor por defecto de la clase Accion.
+         */
+        Accion()=default;
+        /**
+         * @brief Añade una acción secundaria.
+         * @param accion La acción secundaria a añadir.
+         */
+        void anadirAccion(Accionsecundaria accion);
+        /**
+         * @brief Muestra la información de la acción.
+         */
+        void mostrar() const;
+        /**
+         * @brief Obtiene el tipo de acción.
+         * @return El tipo de acción.
+         */
+        TipoAccion getTipoAccion() const { return tipo; }
+        /**
+         * @brief Obtiene la descripción de la acción.
+         * @return La descripción de la acción.
+         */
+        string getDescripcion() const { return descripcion; }
+        /**
+         * @brief Obtiene el ID del estudiante.
+         * @return El ID del estudiante.
+         */
+        int getId() const { return id; }
+        /**
+         * @brief Obtiene el nombre del estudiante.
+         * @return El nombre del estudiante.
+         */
+        string getNombre() const { return nombre; }
+        /**
+         * @brief Obtiene el nombre de la asignatura.
+         * @return El nombre de la asignatura.
+         */
+        string getAsignatura() const { return asignatura; }
+        /**
+         * @brief Obtiene las acciones secundarias.
+         * @return Las acciones secundarias.
+         */
+        vector<Accionsecundaria> getAcciones() const { return acciones; }
+        /**
+         * @brief Obtiene el aforo de la asignatura.
+         * @return El aforo de la asignatura.
+         */
+        int getAforo() const { return aforo; }
 };
 
 #endif

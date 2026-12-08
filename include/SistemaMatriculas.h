@@ -48,29 +48,30 @@ class SistemaMatriculas {
         vector<Accion> historialAcciones; // Historial de acciones para deshacer
 
         /**
-         * @brief metodo privado que hace lo contrario a la accion que se le pasa para deshacerla
-         * @param tipoAccion tipo de accion a revertir
-         * @param id id del alumno
-         * @param nombre nombre del alumno
-         * @param asignatura nombre de la asignatura
-         * @param aforo aforo de la asignatura por si se deshace una eliminacion
+         * @brief Deshace una acción realizada en el sistema.
+         * @param tipoAccion El tipo de acción a deshacer.
+         * @param id El ID del estudiante involucrado.
+         * @param nombre El nombre del estudiante involucrado.
+         * @param asignatura La asignatura involucrada.
+         * @param aforo El aforo de la asignatura.
          */
         void deshacer(TipoAccion tipoAccion, int id, const string& nombre, const string& asignatura, int aforo);  
     public:
 
         /**
-         * @brief devuelve el aforo maximo de una asignatura
-         * @param nombreAsignatura nombre de la asignatura a consultar
-         * @return el numero de plazas de la asignatura
+         * @brief Obtiene el aforo de una asignatura.
+         * @param nombreAsignatura El nombre de la asignatura.
+         * @return El aforo de la asignatura, o 0 si la asignatura no existe.
          */
         int getAforo(const string& nombreAsignatura);
 
         /* --- Gestión de estudiantes --- */
+
         /**
-         * @brief mete un estudiante nuevo en el sistema
-         * @param id identificador del alumno
-         * @param nombre nombre completo
-         * @param registrar si es false guarda la accion en el historial para poder deshacerla
+         * @brief Da de alta a un estudiante en el sistema.
+         * @param id El ID del estudiante.
+         * @param nombre El nombre del estudiante.
+         * @param registrar Si es true, no se registra la acción en el historial.
          */
         void altaEstudiante(int id, const string& nombre,bool registrar=false);
 
@@ -82,26 +83,27 @@ class SistemaMatriculas {
         void bajaEstudiante(int id,bool registrar=false);
 
         /* --- Gestión de asignaturas --- */
+
         /**
-         * @brief da de alta una asignatura nueva con su aforo si no existe ya
-         * @param nombre nombre de la asignatura
-         * @param aforo numero maximo de plazas
-         * @param registrar si es false guarda la accion para deshacer
+         * @brief Crea una nueva asignatura en el sistema.
+         * @param nombre El nombre de la asignatura.
+         * @param aforo El aforo de la asignatura.
+         * @param registrar Si es true, no se registra la acción en el historial.
          */
         void crearAsignatura(const string& nombre, int aforo,bool registrar=false);
 
         /**
-         * @brief borra una asignatura y desmatricula a todos los que estaban en ella
-         * @param nombre nombre de la asignatura
-         * @param registrar si es false lo guarda en el historial
+         * @brief Elimina una asignatura del sistema.
+         * @param nombre El nombre de la asignatura.
+         * @param registrar Si es true, no se registra la acción en el historial.
          */
         void eliminarAsignatura(const string& nombre,bool registrar=false);
 
         /**
-         * @brief apunta a un alumno en una asignatura o lo mete en lista de espera si esta llena
-         * @param id id del estudiante
-         * @param asignatura nombre de la asignatura
-         * @param registrar si es false lo guarda en el historial
+         * @brief Matricula a un estudiante en una asignatura.
+         * @param id El ID del estudiante.
+         * @param asignatura El nombre de la asignatura.
+         * @param registrar Si es true, no se registra la acción en el historial.
          */
         void matricular(int id,const string& asignatura, bool registrar=false);
 
@@ -127,8 +129,8 @@ class SistemaMatriculas {
         int numeroEstudiantesMatriculados(const string& nombreAsignatura);
 
         /**
-         * @brief saca por pantalla las asignaturas en las que esta apuntado un alumno
-         * @param idEstudiante id del alumno
+         * @brief Lista las asignaturas en las que está matriculado un estudiante.
+         * @param idEstudiante El ID del estudiante.
          */
         void listarAsignaturasMatriculadas(int idEstudiante);
 
@@ -138,7 +140,7 @@ class SistemaMatriculas {
         void listarEstudiantes();
 
         /**
-         * @brief muestra todas las asignaturas creadas
+         * @brief Lista todas las asignaturas del sistema.
          */
         void listarAsignaturas();
 
@@ -148,13 +150,13 @@ class SistemaMatriculas {
         void listarAcciones() const ;
 
         /**
-         * @brief muestra los estudiantes que estan esperando plaza en una asignatura. Ademas muestra el numero de estudiantes en esta asignatura y su aforo
-         * @param nombreAsignatura nombre de la asignatura
+         * @brief Lista los estudiantes en la lista de espera de una asignatura.
+         * @param nombreAsignatura El nombre de la asignatura.
          */
         void listarEstudiantesEnListaEspera(const string& nombreAsignatura);
 
         /**
-         * @brief deshace la ultima accion que se hizo en el sistema
+         * @brief Deshace la última acción realizada.
          */
         void deshacerAccion();  
 

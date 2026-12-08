@@ -48,7 +48,7 @@ int SistemaMatriculas::getAforo(const string& nombreAsignatura) {
     if (!claveReal.empty()) {
         return aforos.at(claveReal);
     }
-    return -1; // Asignatura no encontrada
+    return 0; // Asignatura no encontrada
 }
 
 void SistemaMatriculas::altaEstudiante(int id, const string& nombre, bool registrar) {
@@ -387,7 +387,7 @@ void SistemaMatriculas::deshacer(TipoAccion tipoAccion, int id, const string& no
             listaEspera[asignatura].push_back(id);
             break;
         case TipoAccion::PROMOCIONAR:
-            cout << "PROMOCIONAR" << endl;
+            cout << "Volviendo a la lista de espera" << endl;
             matriculas[asignatura].erase(id);
             listaEspera[asignatura].push_front(id);
             break;
