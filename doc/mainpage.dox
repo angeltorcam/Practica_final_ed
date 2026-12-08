@@ -1,0 +1,32 @@
+/**
+ * @mainpage Sistema de Matriculas
+ *
+ * Practica final de Estructuras de Datos (DECSAI - UGR) para gestionar estudiantes, asignaturas con aforo, matriculas, listas de espera, expedientes y deshacer acciones.
+ *
+ * @author Angel Tortosa Camara, Victor Caravaca Muñoz, Nerea Lopez Roelas
+ *
+ * @section eff_sec Analisis de eficiencia
+ *
+ * @subsection set_eff Eficiencia en std::set
+ * Usamos set<int> dentro de matriculas para guardar los ids de los alumnos matriculados en cada asignatura sin repetidos. Como por dentro es un arbol binario balanceado (arbol rojo-negro):
+ * - **Insercion (insert):** cuesta O(log n). Recorre el arbol comparando ids hasta encontrar su sitio y reequilibra si hace falta.
+ * - **Busqueda (find / count):** cuesta O(log n). En cada paso descarta la mitad del arbol, asi que comprobar si un alumno ya esta matriculado es muy rapido.
+ *
+ * @subsection map_eff Eficiencia en std::map
+ * Usamos map para acceder rapido por clave en estudiantes (por id) y en asignaturas, matriculas, aforos y listaEspera (por nombre). Al ser tambien un arbol rojo-negro ordenado por clave:
+ * - **Insercion (insert / []):** cuesta O(log n), tanto al dar de alta un alumno como al crear una asignatura nueva[cite: 10, 15].
+ * - **Busqueda (find / at):** cuesta O(log n) en el caso peor. (En obtenerClaveReal recorremos el mapa para comparar sin importar mayusculas o minusculas, que seria O(m) respecto al numero de asignaturas, pero como hay pocas asignaturas no afecta).
+ *
+ * @subsection scale_eff Impacto en la escalabilidad
+ * Usar set y map hace que el programa escale mucho mejor que si hubieramos usado vector o list:
+ * - Si usaramos vectores sin ordenar, buscar un alumno o comprobar una matricula costaria O(n) (habria que recorrer todo). Con map y set cuesta O(log n), asi que aunque pasemos de 1.000 a 1.000.000 de alumnos el numero de comparaciones apenas sube de unas 10 a unas 20.
+ * - Ademas ya mantienen todo ordenado (los alumnos por id y las asignaturas por orden alfabetico) y evitan duplicados solos, sin tener que ordenar a mano despues[cite: 13, 14].
+ * - Lo unico malo es que gastan un poco mas de memoria RAM que un vector porque cada nodo guarda punteros a sus hijos y padre, pero compensa de sobra por la velocidad.
+ *
+ * @section comp_sec Compilacion y documentacion
+ * Para compilar, ejecutar y sacar el html con doxygen:
+ * @code{.sh}
+ * make sistemaMatriculas
+ * doxygen Doxyfile
+ * @endcode
+ */

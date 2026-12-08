@@ -2,3 +2,8 @@ USO DE LLM(Victor)
     -Por ahora he usado la IA para que me diga los comandos basicos de doxygen, para empezar a documentar el proyecto
     -Tambien la he usado para ver que estructura era mejor para el expediente y para ver un poco la logica y que no se añadieran mas de una vez la misma asignatura
     -Para el uso del unordenerep map y de la logica de mostrar expediente, y en el getNumeroAsignaturasMatriculadas para entender por que era asignaturasPorAlumnno.find y estudiantes.find
+
+USO DE LLM(Angel)
+    -Yo me encargado de la clase sistemaMatriculas y de la clase acciones a si como parte de la documentacion y depurar y arreglar algunos fallos.
+    -He usado IA para algunas funciones como obtenerClaveReal y de ayuda para otras pero no para hacer funciones completas, tambien la he usado para la documentacion el analisis de eficiencia y rematar el make.
+    -He de aclarar que la clase sistemaMatriculas no la he hecho yo entera si habia algun metodo o atributo que mis compañeros han tenido que implementar para el desarrollo de su parte en estos archivos lo han hecho ellos.

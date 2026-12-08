@@ -1,0 +1,347 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sistema de matriculas: Referencia del archivo src/main.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sistema de matriculas
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Buscar');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#func-members">Funciones</a>  </div>
+  <div class="headertitle"><div class="title">Referencia del archivo main.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>programa principal con el menu para usar el sistema de matriculas  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="SistemaMatriculas_8h_source.html">../include/SistemaMatriculas.h</a>&quot;</code><br />
+<code>#include &lt;limits&gt;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Gráfico de dependencias incluidas en main.cpp:</div>
+<div class="dyncontent">
+<div class="center"><img src="main_8cpp__incl.png" border="0" usemap="#asrc_2main_8cpp" alt=""/></div>
+<map name="asrc_2main_8cpp" id="asrc_2main_8cpp">
+<area shape="rect" title="programa principal con el menu para usar el sistema de matriculas" alt="" coords="510,5,615,31"/>
+<area shape="rect" href="SistemaMatriculas_8h.html" title="cabecera del TDA SistemaMatriculas" alt="" coords="372,79,591,104"/>
+<area shape="poly" title=" " alt="" coords="551,33,507,72,503,68,548,29"/>
+<area shape="rect" title=" " alt="" coords="615,79,673,104"/>
+<area shape="poly" title=" " alt="" coords="577,29,622,68,619,72,574,33"/>
+<area shape="rect" href="estudiante_8h.html" title="Definición de la clase Estudiante, que representa a un estudiante con un ID y un nombre." alt="" coords="101,152,203,177"/>
+<area shape="poly" title=" " alt="" coords="429,107,217,152,216,147,428,101"/>
+<area shape="rect" title=" " alt="" coords="328,225,408,251"/>
+<area shape="poly" title=" " alt="" coords="457,106,425,126,395,154,381,183,373,212,368,211,376,181,391,150,421,122,454,102"/>
+<area shape="rect" title=" " alt="" coords="147,225,205,251"/>
+<area shape="poly" title=" " alt="" coords="372,96,289,101,205,111,134,128,108,140,90,154,85,162,84,170,94,187,114,203,138,217,135,222,111,208,90,191,79,171,80,161,86,150,105,135,132,123,204,106,288,96,371,91"/>
+<area shape="rect" title=" " alt="" coords="5,225,56,251"/>
+<area shape="poly" title=" " alt="" coords="372,101,289,107,204,118,129,134,100,143,79,154,65,167,55,182,40,214,35,211,50,179,61,163,76,150,98,138,128,128,203,113,289,102,371,95"/>
+<area shape="rect" title=" " alt="" coords="432,225,475,251"/>
+<area shape="poly" title=" " alt="" coords="489,104,498,137,499,158,496,178,487,198,475,216,471,213,482,196,491,177,494,158,492,138,484,105"/>
+<area shape="rect" href="asignatura_8h.html" title="Implementación de la clase Asignatura, que representa una asignatura con un nombre y aforo." alt="" coords="227,152,330,177"/>
+<area shape="poly" title=" " alt="" coords="450,107,325,150,323,145,448,102"/>
+<area shape="rect" href="accion_8h.html" title=" " alt="" coords="406,152,482,177"/>
+<area shape="poly" title=" " alt="" coords="478,106,459,141,454,139,473,103"/>
+<area shape="rect" title=" " alt="" coords="519,225,582,251"/>
+<area shape="poly" title=" " alt="" coords="491,103,517,151,544,211,539,213,512,153,486,106"/>
+<area shape="rect" title=" " alt="" coords="609,152,674,177"/>
+<area shape="poly" title=" " alt="" coords="508,102,604,144,602,149,506,106"/>
+<area shape="rect" title=" " alt="" coords="699,152,784,177"/>
+<area shape="poly" title=" " alt="" coords="524,101,687,146,685,151,522,107"/>
+<area shape="rect" title=" " alt="" coords="809,152,933,177"/>
+<area shape="poly" title=" " alt="" coords="544,101,796,147,795,152,543,107"/>
+<area shape="rect" title=" " alt="" coords="957,152,1019,177"/>
+<area shape="poly" title=" " alt="" coords="583,101,773,124,944,149,943,155,772,130,583,107"/>
+<area shape="poly" title=" " alt="" coords="188,175,321,218,319,223,186,180"/>
+<area shape="poly" title=" " alt="" coords="158,177,170,211,165,213,153,179"/>
+<area shape="poly" title=" " alt="" coords="134,180,63,221,61,216,131,175"/>
+<area shape="rect" title=" " alt="" coords="80,225,123,251"/>
+<area shape="poly" title=" " alt="" coords="146,179,120,216,115,213,141,176"/>
+<area shape="poly" title=" " alt="" coords="204,173,300,193,419,223,418,228,299,198,203,178"/>
+<area shape="poly" title=" " alt="" coords="295,175,344,214,341,219,291,179"/>
+<area shape="poly" title=" " alt="" coords="264,180,206,219,203,215,261,175"/>
+<area shape="poly" title=" " alt="" coords="238,180,70,228,69,222,237,175"/>
+<area shape="poly" title=" " alt="" coords="308,175,420,220,418,225,306,180"/>
+<area shape="rect" title=" " alt="" coords="230,225,303,251"/>
+<area shape="poly" title=" " alt="" coords="279,178,274,212,268,211,274,177"/>
+<area shape="poly" title=" " alt="" coords="434,179,392,218,389,214,430,175"/>
+<area shape="poly" title=" " alt="" coords="407,178,219,228,218,222,405,173"/>
+<area shape="poly" title=" " alt="" coords="448,177,453,211,447,212,443,178"/>
+<area shape="poly" title=" " alt="" coords="463,175,523,215,520,220,460,180"/>
+</map>
+</div>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:aafdede6ffa5974689da5d4765913abc6" id="r_aafdede6ffa5974689da5d4765913abc6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8cpp.html#aafdede6ffa5974689da5d4765913abc6">cargarEstudiantes</a> (<a class="el" href="classSistemaMatriculas.html">SistemaMatriculas</a> &amp;sistema, const string &amp;fichero)</td></tr>
+<tr class="memdesc:aafdede6ffa5974689da5d4765913abc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">lee los estudiantes de un fichero y los da de alta  <br /></td></tr>
+<tr class="separator:aafdede6ffa5974689da5d4765913abc6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1f1523a781e1663246fbfd6f1f9687e7" id="r_a1f1523a781e1663246fbfd6f1f9687e7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8cpp.html#a1f1523a781e1663246fbfd6f1f9687e7">cargarAsignaturas</a> (<a class="el" href="classSistemaMatriculas.html">SistemaMatriculas</a> &amp;sistema, const string &amp;fichero)</td></tr>
+<tr class="memdesc:a1f1523a781e1663246fbfd6f1f9687e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">lee las asignaturas de un fichero y las mete al sistema con su aforo  <br /></td></tr>
+<tr class="separator:a1f1523a781e1663246fbfd6f1f9687e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d7823c00a8c1ef5d7ca30e6acd988fc" id="r_a2d7823c00a8c1ef5d7ca30e6acd988fc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8cpp.html#a2d7823c00a8c1ef5d7ca30e6acd988fc">cargarMatriculas</a> (<a class="el" href="classSistemaMatriculas.html">SistemaMatriculas</a> &amp;sistema, const string &amp;fichero)</td></tr>
+<tr class="memdesc:a2d7823c00a8c1ef5d7ca30e6acd988fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">lee las matriculas de un fichero separado por tabuladores y matricula a los alumnos  <br /></td></tr>
+<tr class="separator:a2d7823c00a8c1ef5d7ca30e6acd988fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a71ffbe45ce6e74c353b7312c2b8d8ac2" id="r_a71ffbe45ce6e74c353b7312c2b8d8ac2"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8cpp.html#a71ffbe45ce6e74c353b7312c2b8d8ac2">leerEntero</a> (const string &amp;mensaje)</td></tr>
+<tr class="memdesc:a71ffbe45ce6e74c353b7312c2b8d8ac2"><td class="mdescLeft">&#160;</td><td class="mdescRight">pide un numero por teclado y comprueba que no metan letras ni cosas raras  <br /></td></tr>
+<tr class="separator:a71ffbe45ce6e74c353b7312c2b8d8ac2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac0aca0f34a52fbe7527a03517bc3347e" id="r_ac0aca0f34a52fbe7527a03517bc3347e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8cpp.html#ac0aca0f34a52fbe7527a03517bc3347e">mostrarMenu</a> ()</td></tr>
+<tr class="memdesc:ac0aca0f34a52fbe7527a03517bc3347e"><td class="mdescLeft">&#160;</td><td class="mdescRight">imprime las opciones del menu por consola  <br /></td></tr>
+<tr class="separator:ac0aca0f34a52fbe7527a03517bc3347e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae66f6b31b5ad750f1fe042a706a4e3d4" id="r_ae66f6b31b5ad750f1fe042a706a4e3d4"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="main_8cpp.html#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a> ()</td></tr>
+<tr class="memdesc:ae66f6b31b5ad750f1fe042a706a4e3d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">funcion principal, carga los datos iniciales y mantiene el bucle del menu hasta que se pulsa 0  <br /></td></tr>
+<tr class="separator:ae66f6b31b5ad750f1fe042a706a4e3d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>programa principal con el menu para usar el sistema de matriculas </p>
+<dl class="section author"><dt>Autor</dt><dd>Angel Tortosa Camara, Victor Caravaca Muñoz, Nerea Lopez Roelas </dd></dl>
+</div><h2 class="groupheader">Documentación de funciones</h2>
+<a id="a1f1523a781e1663246fbfd6f1f9687e7" name="a1f1523a781e1663246fbfd6f1f9687e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f1523a781e1663246fbfd6f1f9687e7">&#9670;&#160;</a></span>cargarAsignaturas()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cargarAsignaturas </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classSistemaMatriculas.html">SistemaMatriculas</a> &amp;&#160;</td>
+          <td class="paramname"><em>sistema</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const string &amp;&#160;</td>
+          <td class="paramname"><em>fichero</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>lee las asignaturas de un fichero y las mete al sistema con su aforo </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sistema</td><td>el sistema de matriculas </td></tr>
+    <tr><td class="paramname">fichero</td><td>ruta del archivo </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aafdede6ffa5974689da5d4765913abc6" name="aafdede6ffa5974689da5d4765913abc6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafdede6ffa5974689da5d4765913abc6">&#9670;&#160;</a></span>cargarEstudiantes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cargarEstudiantes </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classSistemaMatriculas.html">SistemaMatriculas</a> &amp;&#160;</td>
+          <td class="paramname"><em>sistema</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const string &amp;&#160;</td>
+          <td class="paramname"><em>fichero</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>lee los estudiantes de un fichero y los da de alta </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sistema</td><td>el sistema de matriculas </td></tr>
+    <tr><td class="paramname">fichero</td><td>ruta del archivo </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a2d7823c00a8c1ef5d7ca30e6acd988fc" name="a2d7823c00a8c1ef5d7ca30e6acd988fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d7823c00a8c1ef5d7ca30e6acd988fc">&#9670;&#160;</a></span>cargarMatriculas()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cargarMatriculas </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classSistemaMatriculas.html">SistemaMatriculas</a> &amp;&#160;</td>
+          <td class="paramname"><em>sistema</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const string &amp;&#160;</td>
+          <td class="paramname"><em>fichero</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>lee las matriculas de un fichero separado por tabuladores y matricula a los alumnos </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">sistema</td><td>el sistema de matriculas </td></tr>
+    <tr><td class="paramname">fichero</td><td>ruta del archivo </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a71ffbe45ce6e74c353b7312c2b8d8ac2" name="a71ffbe45ce6e74c353b7312c2b8d8ac2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71ffbe45ce6e74c353b7312c2b8d8ac2">&#9670;&#160;</a></span>leerEntero()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int leerEntero </td>
+          <td>(</td>
+          <td class="paramtype">const string &amp;&#160;</td>
+          <td class="paramname"><em>mensaje</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>pide un numero por teclado y comprueba que no metan letras ni cosas raras </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">mensaje</td><td>lo que se imprime antes de leer </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>el entero leido </dd></dl>
+
+</div>
+</div>
+<a id="ae66f6b31b5ad750f1fe042a706a4e3d4" name="ae66f6b31b5ad750f1fe042a706a4e3d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae66f6b31b5ad750f1fe042a706a4e3d4">&#9670;&#160;</a></span>main()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int main </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>funcion principal, carga los datos iniciales y mantiene el bucle del menu hasta que se pulsa 0 </p>
+<dl class="section return"><dt>Devuelve</dt><dd>0 cuando acaba </dd></dl>
+
+</div>
+</div>
+<a id="ac0aca0f34a52fbe7527a03517bc3347e" name="ac0aca0f34a52fbe7527a03517bc3347e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac0aca0f34a52fbe7527a03517bc3347e">&#9670;&#160;</a></span>mostrarMenu()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void mostrarMenu </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>imprime las opciones del menu por consola </p>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

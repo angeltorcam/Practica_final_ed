@@ -2,6 +2,10 @@
 #include "estudiante.h"
 #include "asignatura.h"
 
+/**
+* @brief coniverte una cadena en minusculas
+* @param s cadena a convertir
+*/
 string aMinusculas(string s) {
     // Limpia posibles '\r' o espacios al final si vienen de ficheros Windows
     while (!s.empty() && (s.back() == '\r' || s.back() == ' ')) {
@@ -12,13 +16,23 @@ string aMinusculas(string s) {
     }
     return s;
 }
-
+/**
+* @brief Compara dos cadenas en minusculas llamando a aMinusculas
+* @param s1 Cadena a comparar
+* @param s2 Cadena a comparar
+*/
 bool buscarEnminusculas(const string& s1, const string& s2) {
     return aMinusculas(s1) == aMinusculas(s2);
 }
 
 // Busca la clave exacta en el mapa comparando en minúsculas.
 // Devuelve "" si no existe.
+/**
+* @brief Busca la clave exacta en el mapa comparando en minúsculas llamando a aMinusculas.
+* @param asignaturas Map a iterar para comparar sus claves
+* @param nombreBuscado Cadena buscada en el map
+* @return Cadena vacia si no se encuentra, clave del map si se encuentra.
+*/
 string obtenerClaveReal(const map<string, Asignatura>& asignaturas, const string& nombreBuscado) {
     for (const auto& par : asignaturas) {
         if (buscarEnminusculas(par.first, nombreBuscado)) {
@@ -27,6 +41,7 @@ string obtenerClaveReal(const map<string, Asignatura>& asignaturas, const string
     }
     return "";
 }
+//Clases de SistemaMatriculas
 
 int SistemaMatriculas::getAforo(const string& nombreAsignatura) {
     string claveReal = obtenerClaveReal(asignaturas, nombreAsignatura);
@@ -250,6 +265,13 @@ void SistemaMatriculas::listarEstudiantesMatriculados(const string& nombreAsigna
         for (const int id : matriculas.at(claveReal)) {
             cout << id << endl;
         }
+        int aforo = getAforo(claveReal);
+        int matriculados = numeroEstudiantesMatriculados(claveReal);
+        if (aforo != 0) {
+            cout << "Número de estudiantes matriculados en la asignatura " << claveReal << ": " << matriculados << "/" << aforo << endl;
+        } else {
+            cout << "La asignatura " << claveReal << " no existe o no tiene aforo definido." << endl;
+        }
     } else {
         cout << "No se ha encontrado la asignatura" << endl;
     }
@@ -363,9 +385,6 @@ void SistemaMatriculas::deshacer(TipoAccion tipoAccion, int id, const string& no
         case TipoAccion::SALIR_ESPERA:
             cout << "Entrando en la lista de espera" << endl;
             listaEspera[asignatura].push_back(id);
-            break;
-        case TipoAccion::CALIFICAR:
-            cout << "CALIFICAR" << endl;
             break;
         case TipoAccion::PROMOCIONAR:
             cout << "PROMOCIONAR" << endl;

@@ -1,0 +1,13 @@
+<map id="include/asignatura.h" name="include/asignatura.h">
+<area shape="rect" id="Node000001" title="Implementación de la clase Asignatura, que representa una asignatura con un nombre y aforo." alt="" coords="156,5,311,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,85,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,33,90,76,88,71,202,28"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="110,79,183,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="221,33,173,72,170,68,218,29"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="208,79,259,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="236,31,236,65,231,65,231,31"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="283,79,325,104"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="247,29,285,67,281,71,243,33"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="349,79,408,104"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="258,28,344,70,342,75,256,33"/>
+</map>

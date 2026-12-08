@@ -1,12 +1,10 @@
 #ifndef ESTUDIANTE_H
 #define ESTUDIANTE_H
 
-
-
 /**
  * @file estudiante.h
  * @brief Definición de la clase Estudiante, que representa a un estudiante con un ID y un nombre.
- * @author Victor
+ * @author Victor Caravaca Muñoz, Angel Tortosa Camara, Nerea Lopez Roelas
  * @date 2024-06-10
  */
 
@@ -22,7 +20,6 @@ using namespace std;
  * @brief Clase que representa a un estudiante con un ID y un nombre.
  * Permite obtener el ID y el nombre del estudiante, así como mostrar su información.
  */
-
 class Estudiante {
     private:
         int id;
@@ -81,4 +78,4 @@ class Estudiante {
         const list<string> & getHistorial() const { return historial; }
 };
 
-#endif  
+#endif

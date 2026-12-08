@@ -1,0 +1,109 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sistema de matriculas: Sistema de Matriculas</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Sistema de matriculas
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(function() {
+  initMenu('',true,false,'search.php','Buscar');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Sistema de Matriculas </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p>Practica final de Estructuras de Datos (DECSAI - UGR) para gestionar estudiantes, asignaturas con aforo, matriculas, listas de espera, expedientes y deshacer acciones.</p>
+<dl class="section author"><dt>Autor</dt><dd>Angel Tortosa Camara, Victor Caravaca Muñoz, Nerea Lopez Roelas</dd></dl>
+<h1><a class="anchor" id="eff_sec"></a>
+Analisis de eficiencia</h1>
+<h2><a class="anchor" id="set_eff"></a>
+Eficiencia en std::set</h2>
+<p>Usamos set&lt;int&gt; dentro de matriculas para guardar los ids de los alumnos matriculados en cada asignatura sin repetidos. Como por dentro es un arbol binario balanceado (arbol rojo-negro):</p><ul>
+<li><b>Insercion (insert):</b> cuesta O(log n). Recorre el arbol comparando ids hasta encontrar su sitio y reequilibra si hace falta.</li>
+<li><b>Busqueda (find / count):</b> cuesta O(log n). En cada paso descarta la mitad del arbol, asi que comprobar si un alumno ya esta matriculado es muy rapido.</li>
+</ul>
+<h2><a class="anchor" id="map_eff"></a>
+Eficiencia en std::map</h2>
+<p>Usamos map para acceder rapido por clave en estudiantes (por id) y en asignaturas, matriculas, aforos y listaEspera (por nombre). Al ser tambien un arbol rojo-negro ordenado por clave:</p><ul>
+<li><b>Insercion (insert / []):</b> cuesta O(log n), tanto al dar de alta un alumno como al crear una asignatura nueva[cite: 10, 15].</li>
+<li><b>Busqueda (find / at):</b> cuesta O(log n) en el caso peor. (En obtenerClaveReal recorremos el mapa para comparar sin importar mayusculas o minusculas, que seria O(m) respecto al numero de asignaturas, pero como hay pocas asignaturas no afecta).</li>
+</ul>
+<h2><a class="anchor" id="scale_eff"></a>
+Impacto en la escalabilidad</h2>
+<p>Usar set y map hace que el programa escale mucho mejor que si hubieramos usado vector o list:</p><ul>
+<li>Si usaramos vectores sin ordenar, buscar un alumno o comprobar una matricula costaria O(n) (habria que recorrer todo). Con map y set cuesta O(log n), asi que aunque pasemos de 1.000 a 1.000.000 de alumnos el numero de comparaciones apenas sube de unas 10 a unas 20.</li>
+<li>Ademas ya mantienen todo ordenado (los alumnos por id y las asignaturas por orden alfabetico) y evitan duplicados solos, sin tener que ordenar a mano despues[cite: 13, 14].</li>
+<li>Lo unico malo es que gastan un poco mas de memoria RAM que un vector porque cada nodo guarda punteros a sus hijos y padre, pero compensa de sobra por la velocidad.</li>
+</ul>
+<h1><a class="anchor" id="comp_sec"></a>
+Compilacion y documentacion</h1>
+<p>Para compilar, ejecutar y sacar el html con doxygen: </p><div class="fragment"><div class="line">make sistemaMatriculas</div>
+<div class="line">doxygen Doxyfile</div>
+</div><!-- fragment --> </div></div><!-- PageDoc -->
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generado por&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8
+</small></address>
+</body>
+</html>

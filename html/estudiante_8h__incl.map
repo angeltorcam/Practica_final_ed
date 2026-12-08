@@ -1,0 +1,13 @@
+<map id="include/estudiante.h" name="include/estudiante.h">
+<area shape="rect" id="Node000001" title="Definición de la clase Estudiante, que representa a un estudiante con un ID y un nombre." alt="" coords="140,5,295,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,85,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="191,33,87,76,85,71,189,28"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="109,79,168,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="206,33,163,71,160,68,203,29"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="192,79,243,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="220,31,220,65,215,65,215,31"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="267,79,309,104"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="231,29,269,67,265,71,227,33"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="333,79,376,104"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="241,28,322,70,320,75,238,33"/>
+</map>

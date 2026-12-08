@@ -1,0 +1,15 @@
+<map id="src/asignatura.cpp" name="src/asignatura.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="163,5,304,31"/>
+<area shape="rect" id="Node000002" href="$asignatura_8h.html" title="Implementación de la clase Asignatura, que representa una asignatura con un nombre y aforo." alt="" coords="182,79,285,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="236,31,236,65,231,65,231,31"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,152,85,177"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="204,107,90,149,88,144,202,102"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="110,152,183,177"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="221,106,173,145,170,141,218,102"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="208,152,259,177"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="236,104,236,138,231,138,231,104"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="283,152,325,177"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="247,102,285,140,281,144,243,106"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="349,152,408,177"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="258,102,344,144,342,148,256,106"/>
+</map>

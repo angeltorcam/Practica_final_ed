@@ -1,10 +1,10 @@
 #ifndef ASIGNATURA_H
 #define ASIGNATURA_H
 /**
- * @file asignatura.cpp
- * @brief Implementación de la clase Asignatura, que representa una asignatura con un
+ * @file asignatura.h
+ * @brief Implementación de la clase Asignatura, que representa una asignatura con un nombre y aforo
+ * @author Angel Tortosa Camara, Victor Caravaca Muñoz, Nerea Lopez Roelas
  */
-
 
 #include <iostream>
 #include <fstream>
@@ -14,9 +14,9 @@
 using namespace std;
 
 /**
- * 
+ * @class Asignatura
+ * @brief representa una asignatura del sistema con su nombre y limite de plazas
  */
-
  class Asignatura {
     private:
         string nombre;
@@ -48,6 +48,8 @@ using namespace std;
 
         /** 
          * @brief Ordena las asignaturas alfabéticamente por nombre.  
+         * @param otra la otra asignatura con la que comparar
+         * @return true si va antes alfabeticamente
          */
         bool operator<(const Asignatura& otra) const { return nombre < otra.nombre; }
 
