@@ -368,7 +368,7 @@ void SistemaMatriculas::deshacer(TipoAccion tipoAccion, int id, const string& no
             cout << "CALIFICAR" << endl;
             break;
         case TipoAccion::PROMOCIONAR:
-            cout << "PROMOCIONAR" << endl;
+            cout << "Volviendo a la lista de espera" << endl;
             matriculas[asignatura].erase(id);
             listaEspera[asignatura].push_front(id);
             break;
